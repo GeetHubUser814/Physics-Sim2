@@ -1,4 +1,4 @@
-import { Mafs, Coordinates, Plot, Theme, useMovablePoint, Line, Text, Point } from "mafs";
+import { Mafs, Coordinates, Plot, Theme, useMovablePoint, Line, Text, Point, Vector } from "mafs";
 import React, {useEffect, useRef, useState} from 'react';
 
 function ProjectileMotionGraph() {
@@ -19,46 +19,56 @@ function ProjectileMotionGraph() {
     const mafFuncAccel = (x) => -g;
     const mafFuncPosH = (x) => (x * vIX);
     const mafFuncVelH = (x) => vIX;
-    const maxRange = ((-vIY - Math.sqrt(vIY ** 2 + 2 * g * h)) / -g)
+    const maxRange = ((-vIY - Math.sqrt(vIY ** 2 + 2 * g * h)) / -g);
+    const maxHeight = Math.pow(vIY, 2) / (2 * g) + h;
+
+    function grandFunc(x){
+        if(graphShow.heightGraph){
+            return mafFunc(x);
+        }else
+        if(graphShow.velGraph){
+            return mafFuncVel(x);
+        }else
+        if(graphShow.accelGraph){
+            return mafFuncAccel(x);
+        }else
+        if(graphShow.posGraphH){
+            return mafFuncPosH(x);
+        }else
+        if(graphShow.velGraphH){
+            return mafFuncVelH(x);
+        }else
+        if(graphShow.accelGraphH){
+            return 0;
+        }
+    }
+    function grandFuncDerivatives(x){
+        if(graphShow.heightGraph){
+            return -g * x + vI * (Math.sin((angle) * (Math.PI / 180)));
+        }else
+        if(graphShow.velGraph){
+            return -g;
+        }else
+        if(graphShow.accelGraph){
+            return 0;
+        }else
+        if(graphShow.posGraphH){
+            return vIX;
+        }else
+        if(graphShow.velGraphH){
+            return 0;
+        }else
+        if(graphShow.accelGraphH){
+            return 0;
+        }
+    }
     const coord = useMovablePoint([0, h], {
         constrain: ([x]) => {
             const clampedX = Math.max(0, Math.min(x, maxRange));
-            const yValue = mafFunc(clampedX);
+            const yValue = grandFunc(clampedX);
             return [clampedX, yValue];
         }
     })
-    const coordVel = useMovablePoint([0, vI], {
-        constrain: ([x]) => {
-            const clampedX = Math.max(0, Math.min(x, maxRange));
-            return [clampedX, -g * clampedX + vIY]
-        }
-    })
-    const coordAccel = useMovablePoint([0, -g], {
-        constrain: ([x]) => {
-            const clampedX = Math.max(0, Math.min(x, maxRange));
-            return [clampedX, -g]
-        }
-    })
-    const coordPos = useMovablePoint([0, 0], {
-        constrain: ([x]) => {
-            const clampedX = Math.max(0, Math.min(x, maxRange));
-            return [clampedX, clampedX * vIX]
-        }
-    })
-    const coordVelH = useMovablePoint([0, vIX], {
-        constrain: ([x]) => {
-            const clampedX = Math.max(0, Math.min(x, maxRange));
-            return [clampedX, vIX]
-        }
-    })
-    const coordAccelH = useMovablePoint([0, vIX], {
-        constrain: ([x]) => {
-            const clampedX = Math.max(0, Math.min(x, maxRange));
-            return [clampedX, 0]
-        }
-    })
-
-    const peakHeight = (vIY ** 2) / (2 * g) + h;
 
     const handleInputChange = (e) =>{ 
         const {name, value, type} = e.target;
@@ -158,13 +168,27 @@ function ProjectileMotionGraph() {
                         <p>{yLabel} vs. {xLabel} graph</p>
                     </div>
                     <Mafs viewBox={{x: viewX, y: viewY}} width={dimensions.width} height={dimensions.height} zoom={{min: 0.01, max: 2}} pan={true} preserveAspectRatio={false} onClick={(point, event) => clicked(point, event)}>
+                        <Plot.Inequality
+                            y={{
+                                "<=": (x) => (x >= 0 && x <= maxRange) ? grandFunc(x) : null,
+                                ">=": (x) => (x >= 0 && x <= maxRange) ? 0 : null,
+                            }}
+                            color="red"
+                        />
+                        <Plot.Inequality
+                            y={{
+                                ">=": (x) => (x >= 0 && x <= maxRange) ? grandFunc(x) : null,
+                                "<=": (x) => (x >= 0 && x <= maxRange) ? 0 : null,
+                            }}
+                            color="red"
+                        />
                         <Coordinates.Cartesian 
                           xAxis={{
-                                lines: 1,
+                                lines: Math.max(5 * (Math.round(maxRange / 50)), 5),
                                 labels: (n) => (n % 1 == 0 ? n : ""),
                             }}
                             yAxis={{
-                                lines: 5,
+                                lines: Math.max(50 * (Math.round(maxHeight / 500)), 10),
                                 labels: (n) => (n % 5 == 0 ? n : ""),
                             }}
                         />
@@ -173,21 +197,23 @@ function ProjectileMotionGraph() {
                             domain={inputArray[1]}
                             color={Theme.red}
                         />
-                        {(clickedPoint) && (
-                            <Text
-                                x={clickedPoint[0]}
-                                y={clickedPoint[1]}
-                            >
-                                ({clickedPoint[0].toFixed(2)}, {clickedPoint[1].toFixed(2)})
-                            </Text>
-                        )}
-                        {(clickedPoint) && (
-                            <Point
-                                x={clickedPoint[0]}
-                                y={clickedPoint[1]}
-                                color={Theme.pink}
-                            />
-                        )}
+                        <Line.Segment
+                            point1={[maxRange, -10000]}
+                            point2={[maxRange, 10000]}
+                            style="dashed"
+                            color="gray"
+                        />
+                        <Vector
+                            tail={coord.point}
+                            tip={[coord.x + 1, coord.y + grandFuncDerivatives(coord.x)]}
+                            color="violet"
+                        />
+                        <Text
+                            x={inputArray[2].x}
+                            y={inputArray[2].y + maxHeight / 15}
+                            size={30}
+                        >({inputArray[2].x.toFixed(2)},{inputArray[2].y.toFixed(2)})</Text>
+                        {inputArray[2].element}
                     </Mafs>
                     <div className="graphLabels">
                         <div>x-axis: {xLabel}</div>
@@ -196,7 +222,10 @@ function ProjectileMotionGraph() {
             </div>
         );
     }
-
+    useEffect(() => {
+        const clampedX = Math.min(coord.x, maxRange);
+        coord.setPoint([clampedX, grandFunc(clampedX)]);
+    }, [maxRange, maxHeight, graphShow])
     return (
     <div>
         {repeatGraphMod([
@@ -218,7 +247,8 @@ function ProjectileMotionGraph() {
             repeatGraph(
                 [mafFunc,
                 [0, maxRange],
-                coord],
+                coord,
+                maxHeight],
                 [0, 10],
                 [-3, 20],
                 "time",
@@ -229,7 +259,7 @@ function ProjectileMotionGraph() {
             repeatGraph(
                 [mafFuncVel,
                 [0, maxRange],
-                coordVel],
+                coord],
                 [0, 10],
                 [-15, 15],
                 "time",
@@ -240,7 +270,7 @@ function ProjectileMotionGraph() {
             repeatGraph(
                 [mafFuncAccel,
                 [0, maxRange],
-                coordAccel],
+                coord],
                 [0, 10],
                 [-12, 2],
                 "time",
@@ -251,7 +281,7 @@ function ProjectileMotionGraph() {
             repeatGraph(
                 [(mafFuncPosH),
                 [0, maxRange],
-                coordPos],
+                coord],
                 [0, 10],
                 [-3, 5],
                 "time",
@@ -262,7 +292,7 @@ function ProjectileMotionGraph() {
             repeatGraph(
                 [mafFuncVelH,
                 [0, maxRange],
-                coordVelH],
+                coord],
                 [0, 10],
                 [-3, 10],
                 "time",
@@ -273,7 +303,7 @@ function ProjectileMotionGraph() {
             repeatGraph(
                 [(x) => 0,
                 [0, maxRange],
-                coordAccelH],
+                coord],
                 [0, 10],
                 [-2, 2],
                 "time",

@@ -152,7 +152,7 @@ function ProjectileMotionGraph() {
                 height: window.innerHeight * 0.5
             });
         });
-    }, [])
+    }, []);
 
     function repeatGraph(inputArray, viewX, viewY, xLabel, yLabel){
         const [clickedPoint, setClickedPoint] = useState(null);
@@ -170,17 +170,37 @@ function ProjectileMotionGraph() {
                     <Mafs viewBox={{x: viewX, y: viewY}} width={dimensions.width} height={dimensions.height} zoom={{min: 0.01, max: 2}} pan={true} preserveAspectRatio={false} onClick={(point, event) => clicked(point, event)}>
                         <Plot.Inequality
                             y={{
-                                "<=": (x) => (x >= 0 && x <= maxRange) ? grandFunc(x) : null,
-                                ">=": (x) => (x >= 0 && x <= maxRange) ? 0 : null,
+                                "<=": (x) => (x >= 0 && x <= coord.x) ? grandFunc(x) : null,
+                                ">=": (x) => (x >= 0 && x <= coord.x) ? 0 : null,
                             }}
-                            color="red"
+                            color="violet"
                         />
                         <Plot.Inequality
                             y={{
-                                ">=": (x) => (x >= 0 && x <= maxRange) ? grandFunc(x) : null,
-                                "<=": (x) => (x >= 0 && x <= maxRange) ? 0 : null,
+                                ">=": (x) => (x >= 0 && x <= coord.x) ? grandFunc(x) : null,
+                                "<=": (x) => (x >= 0 && x <= coord.x) ? 0 : null,
                             }}
-                            color="red"
+                            color="violet"
+                        />
+                        <Plot.Inequality
+                            y={{
+                                "<=": (x) => (x >= 0 && x <= coord.x) ? grandFunc(x) : null,
+                                ">=": (x) => (x >= 0 && x <= coord.x) ? 0 : null,
+                            }}
+                            color="violet"
+                        />
+                        <Plot.Inequality
+                            y={{
+                                ">=": (x) => (x >= 0 && x <= coord.x) ? grandFunc(x) : null,
+                                "<=": (x) => (x >= 0 && x <= coord.x) ? 0 : null,
+                            }}
+                            color="violet"
+                        />
+                        <Line.Segment
+                            point1={coord.point}
+                            point2={[coord.x, 0]}
+                            color="violet"
+                            style="dashed"
                         />
                         <Coordinates.Cartesian 
                           xAxis={{

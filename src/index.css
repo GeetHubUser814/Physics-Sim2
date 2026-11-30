@@ -334,8 +334,8 @@ body{
 }
 .simResultHideBtn{
   width: 10vw;
-  position: absolute;
-  top: 100%;
+  position: fixed;
+  top: 50vh;
   display: flex;
   align-self: center;
   justify-content: center;
@@ -844,6 +844,11 @@ body{
 }
 .diagramResetBtn button{
   width: 15vw;
+}
+.derivationMafs{
+  display: flex;
+  justify-self: center;
+  margin: 2vh;
 }
 :root{
   --primary-color: rgb(252, 219, 252);

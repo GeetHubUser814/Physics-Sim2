@@ -111,6 +111,9 @@ function DashForce() {
     function eqBtn(){
         setIsOpenEQ((prev) => !prev);
         setIsOpenFBD(false);
+        setFBDDisplay({
+            ...false,
+        });
         setIsOpenGraph(false);
     }
 

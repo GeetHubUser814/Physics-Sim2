@@ -123,7 +123,7 @@ function ForceGraph(){
                     <div className="graphTitle">
                         <p>{yLabel} vs. {xLabel} graph</p>
                     </div>
-                    <Mafs viewBox={{x: viewX, y: viewY}} width={dimensions.width} height={dimensions.height} zoom={{min: 0.000001, max: 1000}} pan={true} preserveAspectRatio={false} onClick={(point, event) => clicked(point, event)}>
+                    <Mafs viewBox={{x: viewX, y: viewY}} width={dimensions.width} height={dimensions.height} zoom={{min: 0.5, max: 1000}} pan={true} preserveAspectRatio={false} onClick={(point, event) => clicked(point, event)}>
                         <Coordinates.Cartesian 
                           xAxis={{
                                 lines: xLines,
@@ -139,21 +139,18 @@ function ForceGraph(){
                             domain={inputArray[1]}
                             color={Theme.red}
                         />
-                        {(clickedPoint) && (
-                            <Text
-                                x={clickedPoint[0]}
-                                y={clickedPoint[1]}
-                            >
-                                ({clickedPoint[0].toFixed(2)}, {clickedPoint[1].toFixed(2)})
-                            </Text>
-                        )}
-                        {(clickedPoint) && (
-                            <Point
-                                x={clickedPoint[0]}
-                                y={clickedPoint[1]}
-                                color={Theme.pink}
-                            />
-                        )}
+                        <Line.Segment
+                            point1={[inputArray[1][0], -100000]}
+                            point2={[inputArray[1][0], 100000]}
+                            style="dashed"
+                            color="gray"
+                        />
+                        <Line.Segment
+                            point1={[inputArray[1][1], -100000]}
+                            point2={[inputArray[1][1], 100000]}
+                            style="dashed"
+                            color="gray"
+                        />
                     </Mafs>
                     <div className="graphLabels">
                         <div>x-axis: {xLabel}</div>

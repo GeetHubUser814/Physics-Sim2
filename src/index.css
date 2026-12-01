@@ -395,7 +395,7 @@ body{
   appearance: none;
   width: 2.5vh;
   height: 2vh;
-  background: var(--text-color);
+  background: var(--softer-dark-purple);
   border-radius: 10vh;
   cursor: pointer;
 }
@@ -406,7 +406,7 @@ body{
   gap: 0vh;
   justify-content: start;
   left: 6vw;
-  top: 2vh;
+  top: 3vh;
   height: 50%;
   width: 14vw;
 }
@@ -417,10 +417,9 @@ body{
   font-weight: bold;
   padding: 0.6vh;
   font-family: monospace;
-  border: var(--button-border-size) solid;
-  border-radius: var(--btn-border-radius);
-  background-color: var(--btn-primary-color);
-  border-color: var(--softer-softer-dark-purple);
+  background-color: var(--light-pink-purple);
+  border: 0.6vh solid var(--softer-dark-purple);
+  border-radius: 0vh;
   color: var(--text-color);
   transition: all, 0.1s ease-in-out;
 }
@@ -428,7 +427,7 @@ body{
   cursor: pointer;
   transform: scale(105%);
   background-color: var(--btn-hover-color);
-  border-color: var(--softer-softer-dark-purple-hover);
+  border-color: var(--middle-purple);
 }
 .graphLabels{
   position: absolute;
@@ -850,11 +849,40 @@ body{
   justify-self: center;
   margin: 2vh;
 }
+.graphInfo{
+  position: fixed;
+  right: 2.5vw;
+  top: 12vh;
+  width: 12vw;
+  height: 20vh;
+  background-color: var(--light-pink-purple);
+  border: 0.6vh solid var(--softer-dark-purple);
+  display: flex;
+  text-align: center;
+  flex-direction: column;
+  padding: 2vh 0.5vw;
+}
+.graphInfo div{
+  font-size: 2vh;
+  font-weight: bold;
+}
+.graphInfoValue{
+  display: flex;
+  align-self: center;
+  justify-content: center;
+  font-size: 2.5vh;
+  margin: 1vh 0vw;
+  width: 70%;
+  height: max-content;
+  background: var(--pinkish-red);
+  border: 0.3vh solid var(--text-color);
+}
 :root{
   --primary-color: rgb(252, 219, 252);
   --border-color: rgb(234, 181, 232);
   --hover-color: rgb(238, 203, 235);
   --text-color: rgb(94, 40, 85);
+  --middle-purple: rgb(177, 103, 167);
   --softer-softer-dark-purple: rgb(231, 136, 218);
   --softer-softer-dark-purple-hover: rgb(255, 151, 241);
   --softer-dark-purple: rgb(177, 103, 167);

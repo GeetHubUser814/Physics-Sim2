@@ -62,10 +62,32 @@ function ProjectileMotionGraph() {
             return 0;
         }
     }
+    function grandFuncIntegrals(x){
+        if(graphShow.heightGraph){
+            return 0;
+        }else
+        if(graphShow.velGraph){
+            return (0.5 * -g * x ** 2) + vI * (Math.sin((angle) * (Math.PI / 180))) * x;
+        }else
+        if(graphShow.accelGraph){
+            return -g * x;
+        }else
+        if(graphShow.posGraphH){
+            return 0;
+        }else
+        if(graphShow.velGraphH){
+            return (x * vIX);
+        }else
+        if(graphShow.accelGraphH){
+            return 0;
+        }
+    }
+    const [closestX, setClosestX] = useState(0);
     const coord = useMovablePoint([0, h], {
-        constrain: ([x]) => {
+        constrain: ([x, y]) => {
             const clampedX = Math.max(0, Math.min(x, maxRange));
             const yValue = grandFunc(clampedX);
+            const distance = (a, b) => Math.sqrt(Math.pow(a - x, 2) + Math.pow(b - y, 2));
             return [clampedX, yValue];
         }
     })
@@ -154,7 +176,7 @@ function ProjectileMotionGraph() {
         });
     }, []);
 
-    function repeatGraph(inputArray, viewX, viewY, xLabel, yLabel){
+    function repeatGraph(inputArray, viewX, viewY, xLabel, yLabel, graphInfoArray){
         const [clickedPoint, setClickedPoint] = useState(null);
         const clickError = 5;
         function clicked(point, event){
@@ -239,6 +261,12 @@ function ProjectileMotionGraph() {
                         <div>x-axis: {xLabel}</div>
                         <div>y-axis: {yLabel}</div>
                     </div>
+                    <div className="graphInfo">
+                            <div>Area Under the Graph ({graphInfoArray[0][0]}): </div>
+                            <div className="graphInfoValue">{graphInfoArray[0][1]}</div>
+                            <div>Slope of the Graph ({graphInfoArray[1][0]}): </div>
+                            <div className="graphInfoValue">{graphInfoArray[1][1]}</div>
+                    </div>
             </div>
         );
     }
@@ -272,7 +300,8 @@ function ProjectileMotionGraph() {
                 [0, 10],
                 [-3, 20],
                 "time",
-                "position(vertical)"
+                "position(vertical)",
+                [["no meaning", "blah blah"], ["velocity at point", grandFuncDerivatives(coord.x).toFixed(2)]]
             )
         )}
         {(graphShow.velGraph) && (
@@ -283,7 +312,8 @@ function ProjectileMotionGraph() {
                 [0, 10],
                 [-15, 15],
                 "time",
-                "velocity(vertical)"
+                "velocity(vertical)",
+                [["displacement", grandFuncIntegrals(coord.x).toFixed(2)], ["acceleration", grandFuncDerivatives(coord.x).toFixed(2)]]
             )
         )}
         {(graphShow.accelGraph) && (
@@ -294,7 +324,8 @@ function ProjectileMotionGraph() {
                 [0, 10],
                 [-12, 2],
                 "time",
-                "acceleration(vertical)"
+                "acceleration(vertical)",
+                [["change in velocity", grandFuncIntegrals(coord.x).toFixed(2)], ["no meaning", "blah blah"]]
             )
         )}
         {(graphShow.posGraphH) && (
@@ -305,7 +336,8 @@ function ProjectileMotionGraph() {
                 [0, 10],
                 [-3, 5],
                 "time",
-                "position(horizontal)"
+                "position(horizontal)",
+                [["no meaning", "blah blah"], ["velocity at point", grandFuncDerivatives(coord.x).toFixed(2)]]
             )
         )}
         {(graphShow.velGraphH) && (
@@ -316,7 +348,8 @@ function ProjectileMotionGraph() {
                 [0, 10],
                 [-3, 10],
                 "time",
-                "velocity(horizontal)"
+                "velocity(horizontal)",
+                [["displacement", grandFuncIntegrals(coord.x).toFixed(2)], ["acceleration", grandFuncDerivatives(coord.x).toFixed(2)]]
             )
         )}
         {(graphShow.accelGraphH) && (
@@ -327,7 +360,8 @@ function ProjectileMotionGraph() {
                 [0, 10],
                 [-2, 2],
                 "time",
-                "acceleration(horizontal)"
+                "acceleration(horizontal)",
+                [["change in velocity", grandFuncIntegrals(coord.x).toFixed(2)], ["no meaning", "blah blah"]]
             )
         )}
 

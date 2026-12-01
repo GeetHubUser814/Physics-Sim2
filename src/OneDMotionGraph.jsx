@@ -1,5 +1,6 @@
-import { Mafs, Coordinates, Plot, Theme, useMovablePoint, Line, Text, Point } from "mafs";
+import { Mafs, Coordinates, Plot, Theme, useMovablePoint, Line, Text, Point, Vector } from "mafs";
 import React, {useEffect, useRef, useState} from 'react';
+import Mather from './Mather';
 
 function OneDMotionGraph() {
     const [oneDGraph, setOneDGraph] = useState({
@@ -19,28 +20,24 @@ function OneDMotionGraph() {
     const vertexTime = accel == 0 ? 2 : -vI / accel;
 
     
-
-    const coordPos = useMovablePoint([0, pos], {
-        constrain: ([x]) => {
+    function grandFunc(x){
+        if(graphShow.heightGraph){
+            return posFunc(x);
+        }else
+        if(graphShow.velGraph){
+            return velFunc(x);
+        }else
+        if(graphShow.accelGraph){
+            return accelFunc(x);
+        }
+    }
+    const coord = useMovablePoint([0, h], {
+        constrain: ([x, y]) => {
             const clampedX = Math.max(0, Math.min(x, maxRange));
-            const yValue = posFunc(clampedX);
+            const yValue = grandFunc(clampedX);
             return [clampedX, yValue];
         }
-    })
-    const coordVel = useMovablePoint([0, vI], {
-        constrain: ([x]) => {
-            const clampedX = Math.max(0, Math.min(x, maxRange));
-            const yValue = velFunc(clampedX);
-            return [clampedX, yValue];
-        }
-    })
-    const coordAccel = useMovablePoint([0, accel], {
-        constrain: ([x]) => {
-            const clampedX = Math.max(0, Math.min(x, maxRange));
-            const yValue = accelFunc(clampedX);
-            return [clampedX, yValue];
-        }
-    })
+    });
 
     const handleInputChange = (e) =>{ 
         const {name, value, type} = e.target;
@@ -51,9 +48,6 @@ function OneDMotionGraph() {
             [name]: finalValue,
         }));
     };
-
-
-
 
 
     const [graphShow, setGraphShow] = useState({
@@ -110,7 +104,7 @@ function OneDMotionGraph() {
             });
         });
     }, [])
-    function repeatGraph(inputArray, viewX, viewY, xLabel, yLabel){
+    function repeatGraph(inputArray, viewX, viewY, xLabel, yLabel, graphInfoArray){
         const [clickedPoint, setClickedPoint] = useState(null);
         const clickError = 5;
         function clicked(point, event){
@@ -124,13 +118,47 @@ function OneDMotionGraph() {
                         <p>{yLabel} vs. {xLabel} graph</p>
                     </div>
                     <Mafs viewBox={{x: viewX, y: viewY}} width={dimensions.width} height={dimensions.height} zoom={{min: 0.01, max: 2}} pan={true} preserveAspectRatio={false} onClick={(point, event) => clicked(point, event)}>
+                        <Plot.Inequality
+                            y={{
+                                "<=": (x) => (x >= 0 && x <= coord.x) ? grandFunc(x) : null,
+                                ">=": (x) => (x >= 0 && x <= coord.x) ? 0 : null,
+                            }}
+                            color="violet"
+                        />
+                        <Plot.Inequality
+                            y={{
+                                ">=": (x) => (x >= 0 && x <= coord.x) ? grandFunc(x) : null,
+                                "<=": (x) => (x >= 0 && x <= coord.x) ? 0 : null,
+                            }}
+                            color="violet"
+                        />
+                        <Plot.Inequality
+                            y={{
+                                "<=": (x) => (x >= 0 && x <= coord.x) ? grandFunc(x) : null,
+                                ">=": (x) => (x >= 0 && x <= coord.x) ? 0 : null,
+                            }}
+                            color="violet"
+                        />
+                        <Plot.Inequality
+                            y={{
+                                ">=": (x) => (x >= 0 && x <= coord.x) ? grandFunc(x) : null,
+                                "<=": (x) => (x >= 0 && x <= coord.x) ? 0 : null,
+                            }}
+                            color="violet"
+                        />
+                        <Line.Segment
+                            point1={coord.point}
+                            point2={[coord.x, 0]}
+                            color="violet"
+                            style="dashed"
+                        />
                         <Coordinates.Cartesian 
                           xAxis={{
-                                lines: 1,
+                                lines: Math.max(5 * (Math.round(maxRange / 50)), 5),
                                 labels: (n) => (n % 1 == 0 ? n : ""),
                             }}
                             yAxis={{
-                                lines: 5,
+                                lines: Math.max(50 * (Math.round(maxHeight / 500)), 10),
                                 labels: (n) => (n % 5 == 0 ? n : ""),
                             }}
                         />
@@ -139,24 +167,34 @@ function OneDMotionGraph() {
                             domain={inputArray[1]}
                             color={Theme.red}
                         />
-                        {(clickedPoint) && (
-                            <Text
-                                x={clickedPoint[0]}
-                                y={clickedPoint[1]}
-                            >
-                                ({clickedPoint[0].toFixed(2)}, {clickedPoint[1].toFixed(2)})
-                            </Text>
-                        )}
-                        {(clickedPoint) && (
-                            <Point
-                                x={clickedPoint[0]}
-                                y={clickedPoint[1]}
-                                color={Theme.pink}
-                            />
-                        )}
+                        <Line.Segment
+                            point1={[maxRange, -10000]}
+                            point2={[maxRange, 10000]}
+                            style="dashed"
+                            color="gray"
+                        />
+                        <Vector
+                            tail={coord.point}
+                            tip={[coord.x + 1, coord.y + grandFuncDerivatives(coord.x)]}
+                            color="violet"
+                        />
+                        <Text
+                            x={inputArray[2].x}
+                            y={inputArray[2].y + maxHeight / 15}
+                            size={30}
+                        >({inputArray[2].x.toFixed(2)},{inputArray[2].y.toFixed(2)})</Text>
+                        {inputArray[2].element}
                     </Mafs>
-                    <div className="xLabel">x-axis: {xLabel}</div>
-                    <div className="yLabel">y-axis: {yLabel}</div>
+                    <div className="graphLabels">
+                        <div>x-axis: {xLabel}</div>
+                        <div>y-axis: {yLabel}</div>
+                    </div>
+                    <div className="graphInfo">
+                            <div>Area Under the Graph-{graphInfoArray[0][0]}: </div>
+                            <div className="graphInfoValue">{graphInfoArray[0][1]}</div>
+                            <div>Slope of the Graph-{graphInfoArray[1][0]}: </div>
+                            <div className="graphInfoValue">{graphInfoArray[1][1]}</div>
+                    </div>
             </div>
         );
     }

@@ -1,5 +1,6 @@
 import { Mafs, Coordinates, Plot, Theme, useMovablePoint, Line, Text, Point, Vector } from "mafs";
 import React, {useEffect, useRef, useState} from 'react';
+import Mather from './Mather';
 
 function ProjectileMotionGraph() {
     const [projGraph, setProjGraph] = useState({
@@ -90,7 +91,7 @@ function ProjectileMotionGraph() {
             const distance = (a, b) => Math.sqrt(Math.pow(a - x, 2) + Math.pow(b - y, 2));
             return [clampedX, yValue];
         }
-    })
+    });
 
     const handleInputChange = (e) =>{ 
         const {name, value, type} = e.target;
@@ -262,9 +263,9 @@ function ProjectileMotionGraph() {
                         <div>y-axis: {yLabel}</div>
                     </div>
                     <div className="graphInfo">
-                            <div>Area Under the Graph ({graphInfoArray[0][0]}): </div>
+                            <div>Area Under the Graph-{graphInfoArray[0][0]}: </div>
                             <div className="graphInfoValue">{graphInfoArray[0][1]}</div>
-                            <div>Slope of the Graph ({graphInfoArray[1][0]}): </div>
+                            <div>Slope of the Graph-{graphInfoArray[1][0]}: </div>
                             <div className="graphInfoValue">{graphInfoArray[1][1]}</div>
                     </div>
             </div>
@@ -301,7 +302,7 @@ function ProjectileMotionGraph() {
                 [-3, 20],
                 "time",
                 "position(vertical)",
-                [["no meaning", "blah blah"], ["velocity at point", grandFuncDerivatives(coord.x).toFixed(2)]]
+                [["no meaning", "blah blah"], [<span>velocity at the point<Mather math="(v)"/></span>, grandFuncDerivatives(coord.x).toFixed(2)]]
             )
         )}
         {(graphShow.velGraph) && (
@@ -313,7 +314,7 @@ function ProjectileMotionGraph() {
                 [-15, 15],
                 "time",
                 "velocity(vertical)",
-                [["displacement", grandFuncIntegrals(coord.x).toFixed(2)], ["acceleration", grandFuncDerivatives(coord.x).toFixed(2)]]
+                [[<span>displacement<Mather math="(\Delta x)"/></span>, grandFuncIntegrals(coord.x).toFixed(2)], [<span>acceleration<Mather math="(a)"/></span>, grandFuncDerivatives(coord.x).toFixed(2)]]
             )
         )}
         {(graphShow.accelGraph) && (
@@ -325,7 +326,7 @@ function ProjectileMotionGraph() {
                 [-12, 2],
                 "time",
                 "acceleration(vertical)",
-                [["change in velocity", grandFuncIntegrals(coord.x).toFixed(2)], ["no meaning", "blah blah"]]
+                [[<span>change in velocity<Mather math="(\Delta v)"/></span>, grandFuncIntegrals(coord.x).toFixed(2)], ["no meaning", "blah blah"]]
             )
         )}
         {(graphShow.posGraphH) && (
@@ -337,7 +338,7 @@ function ProjectileMotionGraph() {
                 [-3, 5],
                 "time",
                 "position(horizontal)",
-                [["no meaning", "blah blah"], ["velocity at point", grandFuncDerivatives(coord.x).toFixed(2)]]
+                [["no meaning", "blah blah"], [<span>velocity at the point<Mather math="(v)"/></span>, grandFuncDerivatives(coord.x).toFixed(2)]]
             )
         )}
         {(graphShow.velGraphH) && (
@@ -349,7 +350,7 @@ function ProjectileMotionGraph() {
                 [-3, 10],
                 "time",
                 "velocity(horizontal)",
-                [["displacement", grandFuncIntegrals(coord.x).toFixed(2)], ["acceleration", grandFuncDerivatives(coord.x).toFixed(2)]]
+                [<span>displacement<Mather math="(\Delta x)"/></span>, [<span>acceleration<Mather math="(a)"/></span>, grandFuncDerivatives(coord.x).toFixed(2)]]
             )
         )}
         {(graphShow.accelGraphH) && (
@@ -361,7 +362,7 @@ function ProjectileMotionGraph() {
                 [-2, 2],
                 "time",
                 "acceleration(horizontal)",
-                [["change in velocity", grandFuncIntegrals(coord.x).toFixed(2)], ["no meaning", "blah blah"]]
+                [[<span>change in velocity<Mather math="(\Delta v)"/></span>, grandFuncIntegrals(coord.x).toFixed(2)], ["no meaning", "blah blah"]]
             )
         )}
 

@@ -351,7 +351,7 @@ body{
 .graphContainer{
   position: absolute;
   top: -59vh;
-  left: 12vw;
+  left: 7vw;
   font-size: 1.5vh;
   border: 1.25vh solid;
   border-radius: 0.5vh;
@@ -405,7 +405,7 @@ body{
   flex-direction: column;
   gap: 0vh;
   justify-content: start;
-  left: 6vw;
+  left: 4vw;
   top: 3vh;
   height: 50%;
   width: 14vw;
@@ -854,7 +854,7 @@ body{
   right: 2.5vw;
   top: 12vh;
   width: 12vw;
-  height: 20vh;
+  height: max-content;
   background-color: var(--light-pink-purple);
   border: 0.6vh solid var(--softer-dark-purple);
   display: flex;

@@ -254,9 +254,10 @@ body{
   font-family: monospace;
   border: var(--button-border-size) solid;
   border-radius: var(--display-border-radius);
-  background-color: var(--primary-color);
-  border-color: var(--border-color);
+  background-color: var(--btn-primary-color);
+  border-color: var(--ssdp2);
   color: var(--text-color);
+  font-weight: bold;
 }
 .inputDiv input[type = "number"]{
   width: 10vh;
@@ -294,9 +295,9 @@ body{
   max-height: 38vh;
   position: fixed;
   top: 10vh;
-  left: 81vw;
+  left: 80vw;
   font-size: 2vh;
-  padding: 1vh;
+  padding: 1vh 1vw;
   font-family: monospace;
   border: var(--button-border-size) solid;
   border-radius: var(--display-border-radius);
@@ -315,11 +316,11 @@ body{
   position: absolute;
   display: flex;
   align-self: center;
-  top: -4.67vh;
+  top: -5vh;
   background-color: var(--primary-color);
   padding: 0.2vh 2.5vw;
   border: var(--button-border-size) solid;
-  border-radius: var(--btn-border-radius);
+  border-radius: var(--display-border-radius);
   border-color: var(--border-color);
   width: max-content;
 }
@@ -351,7 +352,7 @@ body{
 .graphContainer{
   position: absolute;
   top: -59vh;
-  left: 7vw;
+  left: 8vw;
   font-size: 1.5vh;
   border: 1.25vh solid;
   border-radius: 0.5vh;
@@ -395,7 +396,7 @@ body{
   appearance: none;
   width: 2.5vh;
   height: 2vh;
-  background: var(--softer-dark-purple);
+  background: var(--solid-pink);
   border-radius: 10vh;
   cursor: pointer;
 }
@@ -427,7 +428,6 @@ body{
   cursor: pointer;
   transform: scale(105%);
   background-color: var(--btn-hover-color);
-  border-color: var(--middle-purple);
 }
 .graphLabels{
   position: absolute;
@@ -583,7 +583,7 @@ body{
   position: relative;
   height: 9vh;
   width: 35vw;
-  font-size: 2vh;
+  font-size: 1.7vh;
   font-weight: bold;
   display: flex;
   justify-content: center;
@@ -615,6 +615,7 @@ body{
   height: 6vh;
   right: -0.5vw;
   padding: 0vh 1.2vw;
+  font-weight: bold;
   background: var(--solid-pink);
   border-color: var(--solid-pink);
 }
@@ -644,7 +645,7 @@ body{
   height: 100%;
   top: 0vh;
   left: 0vh;
-  opacity: 40%;
+  opacity: 30%;
   display: flex;
   justify-content: center;
 }
@@ -665,7 +666,7 @@ body{
   height: 80vh;
   width: 50%;
   background-color: var(--btn-primary-color);
-  border: var(--dash-border-size) solid var(--softer-dark-purple);
+  border: var(--dash-border-size) solid var(--softer-softer-dark-purple);
   border-radius: var(--btn-border-radius);
   padding: 1vh 2vw;
 }
@@ -697,9 +698,9 @@ body{
 .derTxtChunk{
   background: var(--primary-color);
   padding: 1vh 4vh;
-  border: var(--button-border-size) solid;
+  border: 0.5vh solid;
   border-radius: var(--btn-border-radius);
-  border-color: var(--softer-dark-purple);
+  border-color: var(--softer-softer-dark-purple);
   margin-top: 2vh;
   line-height: 3.5vh;
 }
@@ -749,8 +750,7 @@ body{
   width: 30%;
   height: 80%;
   background: var(--primary-color);
-  border: var(--dash-border-size) solid var(--softer-softer-dark-purple);
-  border-radius: var(--btn-border-radius);
+  border-radius: 1vh;
   display: flex;
   flex-direction: column;
   padding: 1vh 0vh;
@@ -765,6 +765,7 @@ body{
 .kinematicsEqSelector button{
   font-size: 2vh;
   width: 80%;
+  font-weight: bold;
 }
 .canvasZoom{
   position: fixed;
@@ -878,11 +879,10 @@ body{
   border: 0.3vh solid var(--text-color);
 }
 :root{
-  --primary-color: rgb(252, 219, 252);
-  --border-color: rgb(234, 181, 232);
+  --primary-color: rgb(255, 213, 255);
+  --border-color: rgb(243, 183, 241);
   --hover-color: rgb(238, 203, 235);
   --text-color: rgb(94, 40, 85);
-  --middle-purple: rgb(177, 103, 167);
   --softer-softer-dark-purple: rgb(231, 136, 218);
   --softer-softer-dark-purple-hover: rgb(255, 151, 241);
   --softer-dark-purple: rgb(177, 103, 167);

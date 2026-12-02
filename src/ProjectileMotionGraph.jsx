@@ -274,7 +274,7 @@ function ProjectileMotionGraph() {
     useEffect(() => {
         const clampedX = Math.min(coord.x, maxRange);
         coord.setPoint([clampedX, grandFunc(clampedX)]);
-    }, [maxRange, maxHeight, graphShow])
+    }, [maxRange, maxHeight, graphShow]);
     return (
     <div>
         {repeatGraphMod([
@@ -350,7 +350,7 @@ function ProjectileMotionGraph() {
                 [-3, 10],
                 "time",
                 "velocity(horizontal)",
-                [<span>displacement<Mather math="(\Delta x)"/></span>, [<span>acceleration<Mather math="(a)"/></span>, grandFuncDerivatives(coord.x).toFixed(2)]]
+                [[<span>displacement<Mather math="(\Delta x)"/></span>, grandFuncIntegrals(coord.x).toFixed(2)], [<span>acceleration<Mather math="(a)"/></span>, grandFuncDerivatives(coord.x).toFixed(2)]]
             )
         )}
         {(graphShow.accelGraphH) && (

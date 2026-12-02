@@ -17,8 +17,14 @@ function OneDMotionGraph() {
     const velFunc = (x) => (vI + x * accel);
     const accelFunc = (x) => (accel);
     const maxRange = time;
+    const maxHeight = Math.max(posFunc(0), posFunc(maxRange), time * vI + 0.5 * accel * time ** 2);
     const vertexTime = accel == 0 ? 2 : -vI / accel;
 
+    const [graphShow, setGraphShow] = useState({
+        heightGraph: true,
+        velGraph: false,
+        accelGraph: false,
+    });
     
     function grandFunc(x){
         if(graphShow.heightGraph){
@@ -31,7 +37,29 @@ function OneDMotionGraph() {
             return accelFunc(x);
         }
     }
-    const coord = useMovablePoint([0, h], {
+    function grandFuncDerivatives(x){
+        if(graphShow.heightGraph){
+            return velFunc(x);
+        }else
+        if(graphShow.velGraph){
+            return accelFunc(x);
+        }else
+        if(graphShow.accelGraph){
+            return 0;
+        }
+    }
+    function grandFuncIntegrals(x){
+        if(graphShow.heightGraph){
+            return 0;
+        }else
+        if(graphShow.velGraph){
+            return posFunc(x) - posFunc(0);
+        }else
+        if(graphShow.accelGraph){
+            return velFunc(x) - velFunc(0);
+        }
+    }
+    const coord = useMovablePoint([0, grandFunc(0)], {
         constrain: ([x, y]) => {
             const clampedX = Math.max(0, Math.min(x, maxRange));
             const yValue = grandFunc(clampedX);
@@ -49,12 +77,6 @@ function OneDMotionGraph() {
         }));
     };
 
-
-    const [graphShow, setGraphShow] = useState({
-        heightGraph: true,
-        velGraph: false,
-        accelGraph: false,
-    });
     function changeGraph(e){
         if(e === "velGraph"){
             setGraphShow((prev) => ({
@@ -153,7 +175,7 @@ function OneDMotionGraph() {
                             style="dashed"
                         />
                         <Coordinates.Cartesian 
-                          xAxis={{
+                            xAxis={{
                                 lines: Math.max(5 * (Math.round(maxRange / 50)), 5),
                                 labels: (n) => (n % 1 == 0 ? n : ""),
                             }}
@@ -179,8 +201,8 @@ function OneDMotionGraph() {
                             color="violet"
                         />
                         <Text
-                            x={inputArray[2].x}
-                            y={inputArray[2].y + maxHeight / 15}
+                            x={coord.x}
+                            y={coord.y + maxHeight / 30}
                             size={30}
                         >({inputArray[2].x.toFixed(2)},{inputArray[2].y.toFixed(2)})</Text>
                         {inputArray[2].element}
@@ -198,6 +220,10 @@ function OneDMotionGraph() {
             </div>
         );
     }
+    useEffect(() => {
+        const clampedX = Math.min(coord.x, maxRange);
+        coord.setPoint([clampedX, grandFunc(clampedX)]);
+    }, [maxRange, maxHeight, graphShow]);
     return (
     <div>
         {repeatGraphMod([
@@ -216,35 +242,38 @@ function OneDMotionGraph() {
             repeatGraph(
                 [posFunc,
                 [0, maxRange],
-                coordPos],
-                [-2, maxRange + 20],
-                [Math.min(pos - 3, posFunc(vertexTime) - 3, posFunc(maxRange) * 1.05, -2), Math.max(pos + 3, posFunc(vertexTime) + 3, posFunc(maxRange) * 1.05, 2)],
+                coord],
+                [-2, 30],
+                [-50, 50],
                 "time",
-                "position"
+                "position",
+                [["no meaning", "blah blah"], [<span>velocity at the point<Mather math="(v)"/></span>, grandFuncDerivatives(coord.x).toFixed(2)]]
             )
         )}
         {(graphShow.velGraph) && (
             repeatGraph(
                 [velFunc,
                 [0, maxRange],
-                coordVel,
+                coord,
                 (10),
                 0.8],
                 [-2, maxRange],
                 [Math.min(vI - 3, velFunc(maxRange) - 3, -2), Math.max(vI + 3, velFunc(maxRange) + 3, 2)],
                 "time",
-                "velocity"
+                "velocity",
+                [[<span>displacement<Mather math="\Delta x"/></span>, grandFuncIntegrals(coord.x).toFixed(2)], [<span>velocity at the point<Mather math="(v)"/></span>, grandFuncDerivatives(coord.x).toFixed(2)]]
             )
         )}
         {(graphShow.accelGraph) && (
             repeatGraph(
                 [accelFunc,
                 [0, maxRange],
-                coordAccel],
+                coord],
                 [-2, maxRange],
                 [Math.min(accel - 3, -2), Math.max(accel + 3, 2)],
                 "time",
-                "acceleration"
+                "acceleration",
+                [[<span>change in velocity<Mather math="\Delta v"/></span>, grandFuncIntegrals(coord.x).toFixed(2)], ["no meaning", "blah blah"]]
             )
         )}
     </div>

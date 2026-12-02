@@ -471,28 +471,28 @@ function DashKinematics() {
             )}
             {(isOpen && open.equations) && (
                 equationsList([
-                    ["first kinematics equation", 
+                    ["First Kinematics Equation", 
                         <Mather math="v_f = v_0 + a t"/>
                     , "k1", 1],
-                    ["second kinematics equation", 
+                    ["Second Kinematics Equation", 
                         <Mather math="\Delta x = v_0 t + \frac{1}{2} a t^2"/>
                     , "k2", 1],
-                    ["third kinematics equation",
+                    ["Third Kinematics Equation",
                         <Mather math="v_f^2 = v_0^2 + 2 a \Delta x"/>
                     , "k3", 1],
-                    ["average velocity-displacement",
+                    ["Average Velocity-Displacement",
                         <Mather math="{\large \frac{v_0 + v_f}{2} = \frac{x_f - x_0}{t}}"/>
                     , "avgV", 2],
-                    ["range (no elevation)",
+                    ["Range (no elevation)",
                         <Mather math="R = \frac{v_0^2 sin(2\theta)}{g}"/>
                     , "range"],
-                    ["max height",
+                    ["Max Height",
                         <Mather math="y_f = y_0 + \frac{( v_0 sin(\theta) )^2}{2g}"/>
                     , "maxHeight"],
-                    ["projectile's impact speed",
+                    ["Projectile's Impact Speed",
                         <Mather math="v_f = \sqrt{v_0^2 + 2 g y_0}"/>
                     , "impactVel"],
-                    ["projectile's impact angle",
+                    ["Projectile's Impact Angle",
                         <Mather math="\theta_f = tan^{-1} \left(\frac{\sqrt{(v_0 sin(\theta))^2 + 2 g y_0}}{v_0 cos(\theta)}\right)"/>
                     , "impactAngle"]
                 ])

@@ -226,7 +226,7 @@ function ProjectileMotionGraph() {
                             style="dashed"
                         />
                         <Coordinates.Cartesian 
-                          xAxis={{
+                            xAxis={{
                                 lines: Math.max(5 * (Math.round(maxRange / 50)), 5),
                                 labels: (n) => (n % 1 == 0 ? n : ""),
                             }}

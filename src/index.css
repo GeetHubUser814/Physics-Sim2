@@ -886,10 +886,11 @@ body{
   width: 74.5vw;
   height: 24vh;
 }
+
 :root{
   --primary-color: rgb(255, 213, 255);
   --border-color: rgb(243, 183, 241);
-  --hover-color: rgb(238, 203, 235);
+  --hover-color: rgb(242, 197, 238);
   --text-color: rgb(94, 40, 85);
   --softer-softer-dark-purple: rgb(231, 136, 218);
   --softer-softer-dark-purple-hover: rgb(255, 151, 241);

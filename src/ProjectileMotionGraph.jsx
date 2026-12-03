@@ -193,29 +193,15 @@ function ProjectileMotionGraph() {
                     <Mafs viewBox={{x: viewX, y: viewY}} width={dimensions.width} height={dimensions.height} zoom={{min: 0.01, max: 2}} pan={true} preserveAspectRatio={false} onClick={(point, event) => clicked(point, event)}>
                         <Plot.Inequality
                             y={{
-                                "<=": (x) => (x >= 0 && x <= coord.x) ? grandFunc(x) : null,
-                                ">=": (x) => (x >= 0 && x <= coord.x) ? 0 : null,
+                                "<=": (x) => (x >= 0 && x <= coord.x) ? Math.max(0, grandFunc(x)) : null,
+                                ">=": (x) => (x >= 0 && x <= coord.x) ? Math.min(0, grandFunc(x)) : null,
                             }}
                             color="violet"
                         />
                         <Plot.Inequality
                             y={{
-                                ">=": (x) => (x >= 0 && x <= coord.x) ? grandFunc(x) : null,
-                                "<=": (x) => (x >= 0 && x <= coord.x) ? 0 : null,
-                            }}
-                            color="violet"
-                        />
-                        <Plot.Inequality
-                            y={{
-                                "<=": (x) => (x >= 0 && x <= coord.x) ? grandFunc(x) : null,
-                                ">=": (x) => (x >= 0 && x <= coord.x) ? 0 : null,
-                            }}
-                            color="violet"
-                        />
-                        <Plot.Inequality
-                            y={{
-                                ">=": (x) => (x >= 0 && x <= coord.x) ? grandFunc(x) : null,
-                                "<=": (x) => (x >= 0 && x <= coord.x) ? 0 : null,
+                                "<=": (x) => (x >= 0 && x <= coord.x) ? Math.max(0, grandFunc(x)) : null,
+                                ">=": (x) => (x >= 0 && x <= coord.x) ? Math.min(0, grandFunc(x)) : null,
                             }}
                             color="violet"
                         />

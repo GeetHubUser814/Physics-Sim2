@@ -34,9 +34,9 @@ function ForceGraph() {
             [name]: finalValue,
         }));
     };
-
+    const [isOpen, setIsOpen] = useState(true);
     const [graphShow, setGraphShow] = useState({
-        heightGraph: false,
+        heightGraph: true,
         velGraph: false,
         accelGraph: false,
         posGraphH: false,
@@ -111,13 +111,7 @@ function ForceGraph() {
     }, [])
 
     function repeatGraph(inputArray, viewX, viewY, xLabel, yLabel, xLines, yLines) {
-        const [clickedPoint, setClickedPoint] = useState(null);
-        const clickError = 5;
-        function clicked(point, event) {
-            if (Math.max(0, Math.min(point[0], maxRange)) === point[0] && (point[1] <= inputArray[0](point[0]) + clickError && point[1] >= inputArray[0](point[0]) - clickError)) {
-                setClickedPoint([point[0], inputArray[0](point[0])]);
-            }
-        }
+
         return (
             <div>
 
@@ -163,12 +157,6 @@ function ForceGraph() {
 
     return (
         <div>
-            <div className="graphBtnsContainer">
-                <div className="graphBtns">
-                    <button className="dashBtn">spring force v displacement</button>
-                    <button className="dashBtn">force v acceleration</button>
-                </div>
-            </div>
             {(graphShow.heightGraph || graphShow.velGraph) && (
                 <div className="graphSelecter">
                     <button className="graphSelecterBtn" onClick={() => changeGraph("heightGraph")}>spring force vs displacement</button>

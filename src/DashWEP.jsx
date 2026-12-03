@@ -8,7 +8,7 @@ import WEPDProj from "./WEPDProj";
 import WEPDRamp from './WEPDRamp';
 import WEPDSpring from './WEPDSpring';
 import WEPDPend from './WEPDPend';
-import WEPGraphContainer from './WEPGraphContainer';
+import WEPGraphs from './WEPGraphs';
 
 function DashWEP() {
     const [isOpen, setIsOpen] = useState(true);
@@ -48,7 +48,7 @@ function DashWEP() {
             {(isOpen) && (
                 <div className="kinematicsBtns">
                     <button className="dashBtn" onClick={() => { showBtn('diagram'), setDiagramDisplay({...null}) }}>Energy Diagrams</button>
-                    <button className="dashBtn" onClick={() => showBtn('graph')}>Graphs</button>
+                    <button className="dashBtn" onClick={() => { showBtn('graph'), setDiagramDisplay({...null}) }}>Graphs</button>
                     <button className="dashBtn" onClick={() => showBtn('eq')}>Equations</button>
                 </div>
             )}
@@ -73,7 +73,9 @@ function DashWEP() {
                 <WEPDPend/>
             )}
             {(isOpen && open.graph) && (
-                <WEPGraphContainer/>
+                <div className="graphContainer">
+                    <WEPGraphs/>
+                </div>
             )}
             {(isOpen && open.eq) && (
                 <div>

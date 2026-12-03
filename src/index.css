@@ -344,7 +344,7 @@ body{
 .graphBtns{
   position: relative;
   top: 5vh;
-  width: 145vh;
+  width: 74.5vw;
   left: 5vh;
   display: flex;
   justify-content: space-evenly;
@@ -722,9 +722,9 @@ body{
 }
 .eqMemorizeContainer{
   position: fixed;
-  font-size: 1.5vh;
-  right: 5vw;
-  top: 75vh;
+  font-size: 1.8vh;
+  right: 3.5vw;
+  top: 61vh;
   line-height: 1vh;
   width: max-content;
   height: 12vh;
@@ -732,6 +732,7 @@ body{
   padding: 1vh 1vw;
   background: var(--primary-color);
   border: var(--button-border-size) solid var(--border-color);
+  font-weight: bold;
 }
 .eqMemorizeKey{
   font-weight: bolder;
@@ -877,6 +878,13 @@ body{
   height: max-content;
   background: var(--pinkish-red);
   border: 0.3vh solid var(--text-color);
+}
+.graphBtnsContainer{
+  position: fixed;
+  top: 71vh;
+  left: 9vw;
+  width: 74.5vw;
+  height: 24vh;
 }
 :root{
   --primary-color: rgb(255, 213, 255);

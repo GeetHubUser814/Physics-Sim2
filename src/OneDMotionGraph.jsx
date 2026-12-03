@@ -223,7 +223,7 @@ function OneDMotionGraph() {
     useEffect(() => {
         const clampedX = Math.min(coord.x, maxRange);
         coord.setPoint([clampedX, grandFunc(clampedX)]);
-    }, [maxRange, maxHeight, graphShow]);
+    }, [maxRange, maxHeight, graphShow, pos]);
     return (
     <div>
         {repeatGraphMod([

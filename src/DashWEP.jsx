@@ -8,6 +8,7 @@ import WEPDProj from "./WEPDProj";
 import WEPDRamp from './WEPDRamp';
 import WEPDSpring from './WEPDSpring';
 import WEPDPend from './WEPDPend';
+import WEPGraphContainer from './WEPGraphContainer';
 
 function DashWEP() {
     const [isOpen, setIsOpen] = useState(true);
@@ -72,9 +73,7 @@ function DashWEP() {
                 <WEPDPend/>
             )}
             {(isOpen && open.graph) && (
-                <div>
-                    2
-                </div>
+                <WEPGraphContainer/>
             )}
             {(isOpen && open.eq) && (
                 <div>

@@ -68,6 +68,8 @@ function WEPGraphs() {
     }
     const areas = {
         fd: areaUnder(fdCoords.coord1.point, fdCoords.coord2.point, lineCoords.fd.x),
+        pt: areaUnder(ptCoords.coord1.point, ptCoords.coord2.point, lineCoords.pt.x),
+        wt: areaUnder(wtCoords.coord1.point, wtCoords.coord2.point, lineCoords.wt.x),
     };
     function grandFunc(x) {
         if(graphShow.forceDisplacement)
@@ -142,7 +144,7 @@ function WEPGraphs() {
             const highY = Math.max(extraArray[0].y, extraArray[1].y, 0);
             const lowY = Math.min(extraArray[0].y, extraArray[1].y, 0);
             extraArray[2].setPoint([extraArray[2].x, (lowY + highY) / 2]);
-        }, [extraArray[0].point, extraArray[1].point]);
+        }, [extraArray[0].y, extraArray[1].y]);
         return (
             <div>
                 <div className="graphTitle">
@@ -259,7 +261,6 @@ function WEPGraphs() {
                     )}
                 </>
             )}
-            <div>{areas.fd}</div>
         </div>
     );
 }

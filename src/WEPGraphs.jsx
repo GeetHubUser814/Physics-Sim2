@@ -16,55 +16,66 @@ function WEPGraphs() {
     const maxD = graphInfo.maxDisplacement;
     const time1 = graphInfo.time1;
     const time2 = graphInfo.time2;
+    function simpleCoord(start, clamp){
+        return useMovablePoint(start, {
+            constrain: ([x, y]) => {
+                const clampedX = clamp(x);
+                return [clampedX, y]
+            }
+        });
+    }
     const fdCoords = {
-        coord1: useMovablePoint([-maxD, maxD], {
-            constrain: ([x, y]) => {
-                const clampedX = Math.min(x, 0);
-                return [clampedX, y];
-            }
-        }),
-        coord2: useMovablePoint([maxD, -maxD], {
-            constrain: ([x, y]) => {
-                const clampedX = Math.max(x, 0);
-                return [clampedX, y];
-            }
-        }),
-
+        coord1: simpleCoord([-maxD, maxD], (x) => Math.min(x, 0)),
+        coord2: simpleCoord([maxD, -maxD], (x) => Math.max(x, 0)),
     };
     const ptCoords = {
-        coord1: useMovablePoint([0, 0], {
-            constrain: ([x, y]) => {
-                return [0, y];
-            }
-        }),
-        coord2: useMovablePoint([time1, 0], {
-            constrain: ([x, y]) => {
-                const clampedX = Math.max(0, x);
-                return [clampedX, y];
-            }
-        }),
+        coord1: simpleCoord([0, 0], (x) => 0),
+        coord2: simpleCoord([time1, 0], (x) => Math.max(0, x)),
     };
     const wtCoords = {
-        coord1: useMovablePoint([0, 0], {
-            constrain: ([x, y]) => {
-                return [0, y];
-            }
-        }),
-        coord2: useMovablePoint([time2, 0], {
-            constrain: ([x, y]) => {
-                const clampedX = Math.max(0, x);
-                return [clampedX, y];
-            }
-        }),
+        coord1: simpleCoord([0, 0], (x) => 0),
+        coord2: simpleCoord([time2, 0], (x) => Math.max(0, x)),
     };
-
+    function lineCoordFunc(coord1, coord2){
+        const pt = useMovablePoint([0, 0], {
+            constrain: ([x, y]) => {
+                const clampedX = Math.max(Math.min(x, coord2.x), coord1.x);
+                const lowY = Math.min(coord1.y, coord2.y, 0);
+                const highY = Math.max(coord1.y, coord2.y, 0);
+                const clampedY = Math.max(Math.min(y, highY), lowY);
+                return [clampedX, clampedY]
+            }
+        })
+        return pt;
+    }
+    function getHighLow(val1, val2){
+        return [Math.min(val1, val2, 0), Math.max(val1, val2, 0)];
+    }
+    const lineCoords = {
+        fd: lineCoordFunc(fdCoords.coord1, fdCoords.coord2),
+        pt: lineCoordFunc(ptCoords.coord1, ptCoords.coord2),
+        wt: lineCoordFunc(wtCoords.coord1, wtCoords.coord2)
+    };
+    const slopes = {
+        fd: (fdCoords.coord1.y - fdCoords.coord2.y) / (fdCoords.coord1.x - fdCoords.coord2.x),
+        pt: (ptCoords.coord1.y - ptCoords.coord2.y) / (ptCoords.coord1.x - ptCoords.coord2.x),
+        wt: (wtCoords.coord1.y - wtCoords.coord2.y) / (wtCoords.coord1.x - wtCoords.coord2.x),
+    };
+    function areaUnder(coord1, coord2, lineCoordX){
+        const slope = (coord2[1] - coord1[1]) / (coord2[0] - coord1[0]);
+        const integral = (x) => slope / 2 * (x ** 2) + x * (coord1[1] - slope * coord1[0]);
+        return integral(lineCoordX) - integral(0);
+    }
+    const areas = {
+        fd: areaUnder(fdCoords.coord1.point, fdCoords.coord2.point, lineCoords.fd.x),
+    };
     function grandFunc(x) {
         if(graphShow.forceDisplacement)
-            return (fdCoords.coord1.y - fdCoords.coord2.y) / (fdCoords.coord1.x - fdCoords.coord2.x) * (x - fdCoords.coord1.x) + fdCoords.coord1.y;
+            return slopes.fd * (x - fdCoords.coord1.x) + fdCoords.coord1.y;
         if(graphShow.powerTime)
-            return (ptCoords.coord1.y - ptCoords.coord2.y) / (ptCoords.coord1.x - ptCoords.coord2.x) * x + ptCoords.coord1.y;
+            return slopes.pt * x + ptCoords.coord1.y;
         if(graphShow.workTime)
-            return (wtCoords.coord1.y - wtCoords.coord2.y) / (wtCoords.coord1.x - wtCoords.coord2.x) * x + wtCoords.coord1.y;
+            return slopes.wt * x + wtCoords.coord1.y;
     }
     useEffect(() => {
         fdCoords.coord1.setPoint([-maxD, grandFunc(-maxD)]);
@@ -127,7 +138,11 @@ function WEPGraphs() {
     }, [])
 
     function repeatGraph(inputArray, viewX, viewY, xLabel, yLabel, xLines, yLines, extraArray) {
-
+        useEffect(() => {
+            const highY = Math.max(extraArray[0].y, extraArray[1].y, 0);
+            const lowY = Math.min(extraArray[0].y, extraArray[1].y, 0);
+            extraArray[2].setPoint([extraArray[2].x, (lowY + highY) / 2]);
+        }, [extraArray[0].point, extraArray[1].point]);
         return (
             <div>
                 <div className="graphTitle">
@@ -136,15 +151,15 @@ function WEPGraphs() {
                 <Mafs viewBox={{ x: viewX, y: viewY }} width={dimensions.width} height={dimensions.height} zoom={{ min: 0.08, max: 1000 }} pan={true} preserveAspectRatio={false} >
                     <Plot.Inequality
                         y={{
-                            ">=": (x) => (x >= extraArray[0].x && x <= extraArray[1].x) ? Math.min(0, grandFunc(x)) : null,
-                            "<=": (x) => (x >= extraArray[0].x && x <= extraArray[1].x) ? Math.max(0, grandFunc(x)) : null,
+                            ">=": (x) => (x <= getHighLow(extraArray[2].x, 0)[1] && x >= getHighLow(extraArray[2].x, 0)[0]) ? Math.min(0, grandFunc(x)) : null,
+                            "<=": (x) => (x <= getHighLow(extraArray[2].x, 0)[1] && x >= getHighLow(extraArray[2].x, 0)[0]) ? Math.max(0, grandFunc(x)) : null,
                         }}
                         color="violet"
                     />
                     <Plot.Inequality
                         y={{
-                            ">=": (x) => (x >= extraArray[0].x && x <= extraArray[1].x) ? Math.min(0, grandFunc(x)) : null,
-                            "<=": (x) => (x >= extraArray[0].x && x <= extraArray[1].x) ? Math.max(0, grandFunc(x)) : null,
+                            ">=": (x) => (x <= getHighLow(extraArray[2].x, 0)[1] && x >= getHighLow(extraArray[2].x, 0)[0]) ? Math.min(0, grandFunc(x)) : null,
+                            "<=": (x) => (x <= getHighLow(extraArray[2].x, 0)[1] && x >= getHighLow(extraArray[2].x, 0)[0]) ? Math.max(0, grandFunc(x)) : null,
                         }}
                         color="violet"
                     />
@@ -175,10 +190,15 @@ function WEPGraphs() {
                         style="dashed"
                         color="gray"
                     />
-
+                    <Line.Segment
+                        point1={[extraArray[2].x, getHighLow(extraArray[0].y, extraArray[1].y)[0]]}
+                        point2={[extraArray[2].x, getHighLow(extraArray[0].y, extraArray[1].y)[1]]}
+                        style="dashed"
+                        color="gray"
+                    />
                     {extraArray[0].element}
                     {extraArray[1].element}
-
+                    {extraArray[2].element}
                 </Mafs>
                 <div className="graphLabels">
                     <div>x-axis: {xLabel}</div>
@@ -207,7 +227,7 @@ function WEPGraphs() {
                         "force",
                         5,
                         5,
-                        [fdCoords.coord1, fdCoords.coord2]
+                        [fdCoords.coord1, fdCoords.coord2, lineCoords.fd]
                     )}
                 </>
             )}
@@ -221,7 +241,7 @@ function WEPGraphs() {
                         "power",
                         5,
                         5,
-                        [ptCoords.coord1, ptCoords.coord2]
+                        [ptCoords.coord1, ptCoords.coord2, lineCoords.pt]
                     )}
                 </>
             )}
@@ -235,10 +255,11 @@ function WEPGraphs() {
                         "work",
                         5,
                         5,
-                        [wtCoords.coord1, wtCoords.coord2]
+                        [wtCoords.coord1, wtCoords.coord2, lineCoords.wt]
                     )}
                 </>
             )}
+            <div>{areas.fd}</div>
         </div>
     );
 }

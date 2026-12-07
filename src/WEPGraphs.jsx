@@ -12,6 +12,8 @@ function WEPGraphs() {
         maxDisplacement: 10,
         time1: 10,
         time2: 10,
+        fdMass: 10,
+        vI: 5
     });
     const maxD = graphInfo.maxDisplacement;
     const time1 = graphInfo.time1;
@@ -25,7 +27,7 @@ function WEPGraphs() {
         });
     }
     const fdCoords = {
-        coord1: simpleCoord([-maxD, maxD], (x) => Math.min(x, 0)),
+        coord1: simpleCoord([0, 0], (x) => 0),
         coord2: simpleCoord([maxD, -maxD], (x) => Math.max(x, 0)),
     };
     const ptCoords = {
@@ -71,6 +73,7 @@ function WEPGraphs() {
         pt: areaUnder(ptCoords.coord1.point, ptCoords.coord2.point, lineCoords.pt.x),
         wt: areaUnder(wtCoords.coord1.point, wtCoords.coord2.point, lineCoords.wt.x),
     };
+    const fdWork = areas.fd;
     function grandFunc(x) {
         if(graphShow.forceDisplacement)
             return slopes.fd * (x - fdCoords.coord1.x) + fdCoords.coord1.y;
@@ -79,14 +82,34 @@ function WEPGraphs() {
         if(graphShow.workTime)
             return slopes.wt * x + wtCoords.coord1.y;
     }
+    const fdDeltaV = Math.sqrt(areas.fd * 2 / graphInfo.fdMass + Math.pow(graphInfo.vI, 2)) - graphInfo.vI;
     useEffect(() => {
-        fdCoords.coord1.setPoint([-maxD, grandFunc(-maxD)]);
+        fdCoords.coord1.setPoint([0, grandFunc(0)]);
         fdCoords.coord2.setPoint([maxD, grandFunc(maxD)]);
         ptCoords.coord1.setPoint([0, grandFunc(0)]);
         ptCoords.coord2.setPoint([time1, grandFunc(time1)]);
         wtCoords.coord1.setPoint([0, grandFunc(0)]);
         wtCoords.coord2.setPoint([time2, grandFunc(time2)]);
     }, [maxD, time1, time2]);
+    const [fdTurningPtIndicator, setFdTurningPtIndicator] = useState(false);
+    const fdUN = {
+        c: fdCoords.coord1.y,
+        m: slopes.fd,
+        M: graphInfo.fdMass,
+        v: graphInfo.vI
+    };
+    const fdTurningPtX = (-2 * fdUN.c - Math.sqrt(4 * Math.pow(fdUN.c, 2) - 4 * (fdUN.m) * (fdUN.M * Math.pow(fdUN.v, 2)))) / (2 * fdUN.m);
+    useEffect(() => {
+        const fdDeltaV = (x) => Math.sqrt(areaUnder(fdCoords.coord1.point, fdCoords.coord2.point, x) * 2 / graphInfo.fdMass + Math.pow(graphInfo.vI, 2)) - graphInfo.vI;
+        const solutionOfLine = -1 * fdCoords.coord1.y / slopes.fd;
+        const checks = {
+            left: fdDeltaV(1),
+            right: fdDeltaV(fdCoords.coord2.x),
+            zero: (solutionOfLine >= 0 && solutionOfLine <= fdCoords.coord2.x ? fdDeltaV(solutionOfLine) : 0),
+        };
+        setFdTurningPtIndicator(Number.isNaN(checks.left) || Number.isNaN(checks.right) || Number.isNaN(checks.zero));
+        console.log(fdTurningPtIndicator);
+    }, [fdCoords.coord1.x, fdCoords.coord1.y, fdCoords.coord2.x, fdCoords.coord2.y, graphInfo.fdMass, graphInfo.vI]);
     function changeGraph(e) {
         for(let i = 0; i < Object.keys(graphShow).length; i++){
             if(e === Object.keys(graphShow)[i]){
@@ -108,7 +131,7 @@ function WEPGraphs() {
     };
     function repeatGraphMod(inputArray) {
         return (
-            <div className="graphModContainer">
+            <div className="graphModCongtainerV2">
                 {inputArray.map((_, rowIndex) => (
                     <form className="graphMod" key={rowIndex}>
                         <label>
@@ -139,12 +162,12 @@ function WEPGraphs() {
         });
     }, [])
 
-    function repeatGraph(inputArray, viewX, viewY, xLabel, yLabel, xLines, yLines, extraArray) {
+    function repeatGraph(inputArray, viewX, viewY, xLabel, yLabel, xLines, yLines, extraArray, turningPtIndicatorArray) {
         useEffect(() => {
             const highY = Math.max(extraArray[0].y, extraArray[1].y, 0);
             const lowY = Math.min(extraArray[0].y, extraArray[1].y, 0);
-            extraArray[2].setPoint([extraArray[2].x, (lowY + highY) / 2]);
-        }, [extraArray[0].y, extraArray[1].y]);
+            extraArray[2].setPoint([Math.max(Math.min(extraArray[2].x, extraArray[1].x), extraArray[0].x), (lowY + highY) / 2]);
+        }, [extraArray[0].y, extraArray[1].y, extraArray[0].x, extraArray[1].x]);
         return (
             <div>
                 <div className="graphTitle">
@@ -181,12 +204,6 @@ function WEPGraphs() {
                         color={Theme.red}
                     />
                     <Line.Segment
-                        point1={[inputArray[1][0], -100000]}
-                        point2={[inputArray[1][0], 100000]}
-                        style="dashed"
-                        color="gray"
-                    />
-                    <Line.Segment
                         point1={[inputArray[1][1], -100000]}
                         point2={[inputArray[1][1], 100000]}
                         style="dashed"
@@ -201,6 +218,14 @@ function WEPGraphs() {
                     {extraArray[0].element}
                     {extraArray[1].element}
                     {extraArray[2].element}
+                    {(turningPtIndicatorArray[0]) && (
+                        <Line.Segment
+                            point1={[turningPtIndicatorArray[1], getHighLow(extraArray[0].y, extraArray[1].y)[0]]}
+                            point2={[turningPtIndicatorArray[1], getHighLow(extraArray[0].y, extraArray[1].y)[1]]}
+                            color="red"
+                            style="dashed"
+                        />
+                    )}
                 </Mafs>
                 <div className="graphLabels">
                     <div>x-axis: {xLabel}</div>
@@ -229,8 +254,23 @@ function WEPGraphs() {
                         "force",
                         5,
                         5,
-                        [fdCoords.coord1, fdCoords.coord2, lineCoords.fd]
+                        [fdCoords.coord1, fdCoords.coord2, lineCoords.fd],
+                        [fdTurningPtIndicator, fdTurningPtX]
                     )}
+                    <div className="FBD-info WEPGraphInfoContainer">
+                        <p className="FBD-info-sub">work done by conservatice force(<Mather math="W" />): {fdWork.toFixed(3)}</p>
+                        <span className="repeatGraphModContainer">
+                            {repeatGraphMod([
+                                ["mass of object", "fdMass", 1, 20, graphInfo.fdMass, 1],
+                            ])}
+                        </span>
+                        <span className="repeatGraphModContainer">
+                            {repeatGraphMod([
+                                ["initial velocity", "vI", 0, 10, graphInfo.vI, 1],
+                            ])}
+                        </span>
+                        <p className="FBD-info-sub">change in velocity(<Mather math="\Delta v" />): {fdDeltaV.toFixed(3)}</p>
+                    </div>
                 </>
             )}
             {(graphShow.powerTime) && (
@@ -243,7 +283,8 @@ function WEPGraphs() {
                         "power",
                         5,
                         5,
-                        [ptCoords.coord1, ptCoords.coord2, lineCoords.pt]
+                        [ptCoords.coord1, ptCoords.coord2, lineCoords.pt],
+                        [false, 0]
                     )}
                 </>
             )}
@@ -257,7 +298,8 @@ function WEPGraphs() {
                         "work",
                         5,
                         5,
-                        [wtCoords.coord1, wtCoords.coord2, lineCoords.wt]
+                        [wtCoords.coord1, wtCoords.coord2, lineCoords.wt],
+                        [false, 0]
                     )}
                 </>
             )}

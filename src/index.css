@@ -886,7 +886,13 @@ body{
   width: 74.5vw;
   height: 24vh;
 }
-
+.graphModCongtainerV2{
+  position: relative;
+}
+.WEPGraphInfoContainer{
+  display: flex;
+  justify-content: space-evenly;
+}
 :root{
   --primary-color: rgb(255, 213, 255);
   --border-color: rgb(243, 183, 241);

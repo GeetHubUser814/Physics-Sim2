@@ -1,5 +1,6 @@
 import { Mafs, Coordinates, Plot, Theme, useMovablePoint, Line, Text, Point } from "mafs";
 import React, { useEffect, useRef, useState } from 'react';
+import Mather from './Mather';
 
 function ForceGraph() {
     const [projGraph, setProjGraph] = useState({
@@ -15,6 +16,8 @@ function ForceGraph() {
     const vIY = (vI * (Math.sin((angle) * (Math.PI / 180))));
     const vIX = (vI * (Math.cos((angle) * (Math.PI / 180))));
     const mafFunc = (x) => vI * x;
+    const PE = (x) => 0.5 * vI * Math.pow(x, 2);
+    const KE = (x) => PE(h) - PE(x);
 
     const maxRange = ((-vIY - Math.sqrt(vIY ** 2 + 2 * g * h)) / -g);
     const coord = useMovablePoint([0, h], {
@@ -77,9 +80,20 @@ function ForceGraph() {
             }))
         }
     }
+    function simpleCoordV2(start, clampX, clampY){
+        return useMovablePoint(start, {
+            constrain: ([x, y]) => {
+                return [clampX(x), clampY(y)]
+            }
+        });
+    }
+    const springForceDot = simpleCoordV2([0, 0], (x) => Math.max(Math.min(x, h), -h), (y) => Math.max(Math.min(y, mafFunc(h)), mafFunc(-h)));
+    useEffect(() => {
+        springForceDot.setPoint([Math.max(Math.min(springForceDot.x, h), -h), (mafFunc(h) + mafFunc(-h)) / 2]);
+    }, [vI, h]);
     function repeatGraphMod(inputArray) {
         return (
-            <div className="graphModContainer">
+            <div className="graphModCongtainerV2">
                 {inputArray.map((_, rowIndex) => (
                     <form className="graphMod" key={rowIndex}>
                         <label>
@@ -110,7 +124,7 @@ function ForceGraph() {
         });
     }, [])
 
-    function repeatGraph(inputArray, viewX, viewY, xLabel, yLabel, xLines, yLines) {
+    function repeatGraph(inputArray, viewX, viewY, xLabel, yLabel, xLines, yLines, extraArray) {
 
         return (
             <div>
@@ -118,7 +132,21 @@ function ForceGraph() {
                 <div className="graphTitle">
                     <p>{yLabel} vs. {xLabel} graph</p>
                 </div>
-                <Mafs viewBox={{ x: viewX, y: viewY }} width={dimensions.width} height={dimensions.height} zoom={{ min: 0.5, max: 1000 }} pan={true} preserveAspectRatio={false} onClick={(point, event) => clicked(point, event)}>
+                <Mafs viewBox={{ x: viewX, y: viewY }} width={dimensions.width} height={dimensions.height} zoom={{ min: 0.2, max: 1000 }} pan={true} preserveAspectRatio={false} onClick={(point, event) => clicked(point, event)}>
+                    <Plot.Inequality
+                        y={{
+                            ">=": (x) => (x <= Math.max(extraArray[1].x, 0) && x >= Math.min(extraArray[1].x, 0)) ? Math.min(inputArray[0](x), 0) : null,
+                            "<=": (x) => (x <= Math.max(extraArray[1].x, 0) && x >= Math.min(extraArray[1].x, 0)) ? Math.max(inputArray[0](x), 0): null,
+                        }}
+                        color="violet"
+                    />
+                    <Plot.Inequality
+                        y={{
+                            ">=": (x) => (x <= Math.max(extraArray[1].x, 0) && x >= Math.min(extraArray[1].x, 0)) ? Math.min(inputArray[0](x), 0) : null,
+                            "<=": (x) => (x <= Math.max(extraArray[1].x, 0) && x >= Math.min(extraArray[1].x, 0)) ? Math.max(inputArray[0](x), 0): null,
+                        }}
+                        color="violet"
+                    />
                     <Coordinates.Cartesian
                         xAxis={{
                             lines: xLines,
@@ -146,6 +174,15 @@ function ForceGraph() {
                         style="dashed"
                         color="gray"
                     />
+                    {(extraArray[0]) && (
+                        <Line.Segment
+                            point1={[springForceDot.x, inputArray[0](h)]}
+                            point2={[springForceDot.x, inputArray[0](-h)]}
+                            style="dashed"
+                            color="gray"
+                        />
+                    )}
+                    {springForceDot.element}
                 </Mafs>
                 <div className="graphLabels">
                     <div>x-axis: {xLabel}</div>
@@ -174,12 +211,24 @@ function ForceGraph() {
                         "displacement",
                         "spring force",
                         1,
-                        200
+                        200,
+                        [true, springForceDot]
                     )}
-                    {repeatGraphMod([
-                        ["spring constant", "velI", 10, 1000, vI],
-                        ["max displacement", "elevation", 0.5, 5, h, 0.1]
-                    ])}
+
+                    <div className="FBD-info WEPGraphInfoContainer">
+                        <p className="FBD-info-sub">potential energy(<Mather math="U"/>): {PE(springForceDot.x).toFixed(3)}</p>
+                        <p className="FBD-info-sub">kinetic energy(<Mather math="K"/>): {KE(springForceDot.x).toFixed(3)}</p>
+                        <span className="repeatGraphModContainer">
+                            {repeatGraphMod([
+                                ["spring constant", "velI", 10, 1000, vI],
+                            ])}
+                        </span>
+                        <span className="repeatGraphModContainer">
+                            {repeatGraphMod([
+                                ["max displacement", "elevation", 0.5, 5, h, 0.1]
+                            ])}
+                        </span>
+                    </div>
                 </>
             )}
             {(graphShow.velGraph) && (
@@ -193,7 +242,8 @@ function ForceGraph() {
                         "acceleration",
                         "net force",
                         5,
-                        10
+                        10,
+                        [false]
                     )}
                     {repeatGraphMod([
                         ["mass", "velI", 1, 50, vI],

@@ -189,7 +189,7 @@ function WEPDPend(){
                 {pBall.element}
             </Mafs>
             <div className="eDiagramContainer">
-                <Mafs width={dimensions.width * 0.45} height={dimensions.height * 0.55} viewBox={{x: [-10, 10], y: [-10, 10]}}>
+                <Mafs width={dimensions.width * 0.45} height={dimensions.height * 0.55} viewBox={{x: [-10, 10], y: [-10, 10]}} zoom={false} pan={false}>
                     <Line.Segment
                         point1={[-19, xAxisY]}
                         point2={[20, xAxisY]}

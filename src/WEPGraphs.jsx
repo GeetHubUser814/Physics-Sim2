@@ -6,6 +6,16 @@ import WEPG_PT from './WEPG_PT';
 import WEPG_WT from './WEPG_WT';
 
 function WEPGraphs() {
+    const [dimensions, setDimensions] = useState({ width: window.innerWidth * 0.6, height: window.innerHeight * 0.5})
+    useEffect(() => {
+        window.addEventListener('resize', () => {
+            setDimensions({
+                width: window.innerWidth * 0.6,
+                height: window.innerHeight * 0.5
+            });
+        });
+    }, []);
+
     const [graphShow, setGraphShow] = useState({
         forceDisplacement: true,
         powerTime: false,
@@ -33,16 +43,16 @@ function WEPGraphs() {
             )}
             {(graphShow.forceDisplacement) && (
                 <div className="forceFBDContainer">
-                    <WEPG_FD/>
+                    <WEPG_FD dimensions={[dimensions.width, dimensions.height]}/>
                 </div>
             )}
             {(graphShow.powerTime) && (
                 <div className="forceFBDContainer">
-                    <WEPG_PT/>
+                    <WEPG_PT dimensions={[dimensions.width, dimensions.height]}/>
                 </div>            )}
             {(graphShow.workTime) && (
                 <div className="forceFBDContainer">
-                    <WEPG_WT/>
+                    <WEPG_WT dimensions={[dimensions.width, dimensions.height]}/>
                 </div>            )}
         </div>
     );

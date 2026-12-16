@@ -3,7 +3,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import Mather from './Mather';
 import WEPG_FD from './WEPG_FD';
 import WEPG_PT from './WEPG_PT';
-import WEPG_WT from './WEPG_WT';
 
 function WEPGraphs() {
     const [dimensions, setDimensions] = useState({ width: window.innerWidth * 0.6, height: window.innerHeight * 0.5})
@@ -38,7 +37,6 @@ function WEPGraphs() {
                 <div className="graphSelecter">
                     <button className="graphSelecterBtn" onClick={() => showBtn("forceDisplacement")}>force vs displacement</button>
                     <button className="graphSelecterBtn" onClick={() => showBtn("powerTime")}>power vs time</button>
-                    <button className="graphSelecterBtn" onClick={() => showBtn("workTime")}>work vs time</button>
                 </div>
             )}
             {(graphShow.forceDisplacement) && (
@@ -49,10 +47,6 @@ function WEPGraphs() {
             {(graphShow.powerTime) && (
                 <div className="forceFBDContainer">
                     <WEPG_PT dimensions={[dimensions.width, dimensions.height]}/>
-                </div>            )}
-            {(graphShow.workTime) && (
-                <div className="forceFBDContainer">
-                    <WEPG_WT dimensions={[dimensions.width, dimensions.height]}/>
                 </div>            )}
         </div>
     );

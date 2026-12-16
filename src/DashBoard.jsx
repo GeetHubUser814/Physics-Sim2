@@ -2,6 +2,7 @@ import React, {useState, useEffect} from 'react';
 import DashKinematics from './DashKinematics';
 import DashForce from './DashForce';
 import DashWEP from './DashWEP';
+import DashLinearM from './DashLinearM';
 
 function DashBoard(){
 
@@ -55,7 +56,9 @@ function DashBoard(){
             <div style={wStyle}>
                 <DashWEP />
             </div>
-            <p style={lStyle}>Linear Momentum</p>
+            <div style={lStyle}>
+                <DashLinearM/>
+            </div>
         </div>
     );
 }

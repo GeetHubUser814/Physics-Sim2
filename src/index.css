@@ -834,7 +834,7 @@ body{
 .eDiagramContainer{
   position: absolute;
   top: 62vh;
-  right: 1vw;
+  right: 2.5vw;
   border: solid 0.67vh var(--ssdp2);
 }
 .diagramResetBtn{

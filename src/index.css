@@ -893,6 +893,20 @@ body{
   display: flex;
   justify-content: space-evenly;
 }
+.questionBtn{
+  position: absolute;
+  font-size: 2vh;
+  font-weight: bold;
+  bottom: -3vh;
+  width: 20vw;
+  background-color: var(--light-pink-purple);
+  border: 0.6vh solid var(--softer-dark-purple);
+}
+.questionBtn:hover{
+  cursor: pointer;
+  background-color: var(--btn-hover-color);
+  border: 0.6vh solid var(--softer-dark-purple);
+}
 :root{
   --primary-color: rgb(255, 213, 255);
   --border-color: rgb(243, 183, 241);

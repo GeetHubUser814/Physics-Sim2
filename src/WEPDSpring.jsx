@@ -232,7 +232,7 @@ function WEPDSpring() {
                         />
                         {latex(
                             [mass.x + (diagramVelocity + 0.7) * (pastMidPeriod ? 1 : -1), mass.y],
-                            "v",
+                            "\\overrightarrow{v}",
                             "violet"
                         )}
                         <Vector

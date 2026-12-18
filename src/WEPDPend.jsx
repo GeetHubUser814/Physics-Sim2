@@ -165,7 +165,7 @@ function WEPDPend(){
                                 pastMidPeriod ? pBall.x + (velocity + 1) * Math.cos(theta) : pBall.x - (velocity + 1) * Math.cos(theta),
                                 pastMidPeriod ? pBall.y + (velocity + 1) * Math.sin(theta) : pBall.y - (velocity + 1) * Math.sin(theta)
                             ],
-                            "v",
+                            "\\overrightarrow{v}",
                             "violet"
                         )}
                     </>

@@ -126,7 +126,7 @@ function WEPDRamp(){
                         />
                         {latex(
                             [rMass.x + diagramVelX + 0.2, rMass.y - diagramVelY - 0.1],
-                            "v",
+                            "\\overrightarrow{v}",
                             "violet"
                         )}
                         {latex(

@@ -874,7 +874,7 @@ function ForceFBD({ show }) {
                         {latex(
                             [eAccelerationEnd.point[0] + 1,
                             eAccelerationEnd.point[1] / 2],
-                            String.raw`a`,
+                            String.raw`\overrightarrow{a}`,
                             "gray"
                         )}
                         {latex(

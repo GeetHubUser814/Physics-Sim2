@@ -126,7 +126,7 @@ function WEPDProj(){
                 {latex(
                         [projBall.point[0] + (velXI) * velocityVectorScaler + 1, 
                         projBall.point[1] + (velYI - 9.8 * (projBall.point[0] - pInfo.x) / velXI) * velocityVectorScaler],
-                        "v",
+                        "\\overrightarrow{v}",
                         "violet"
                 )}
 

@@ -38,6 +38,7 @@ function LinearMGuess(){
         }
     }
     function getQuestion(){
+        setIsCorrect(null);
         randomQuestionType();
     }
     function checkAnswer(answer){

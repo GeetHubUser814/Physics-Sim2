@@ -30,35 +30,60 @@ function LinearMElastic(){
         ];
         return points;
     }
+    const [rand, setRand] = useState(0);
+    useEffect(() => {
+        setRand(Math.floor(Math.random() * 2));
+    }, []);
+    //ADD PLACE WHERE THAT ATLEAST SHOWS THE KINETIC ENERGY LOSS / MOMENTUM OF TWO OBJECTS
+    const massRad = 0.8;
+    const leftMidX = -7.5;
+    const rightMidX = 7.5
     function createMass(p, m, v){
-        return {points: createRectangle(p, 2, 2), pos: p, mass: m, velocity: v,};
+        return {pos: p, rad: massRad, mass: m, velocity: v,};
     }
-    const massInfo = {
-        mass1: createMass([-7.5 - 3, 0], 2, 1),
-        mass2: createMass([-7.5 + 3, 0], 4, -1),
+    const massInfoBefore = {
+        mass1: createMass([leftMidX - 4, 0], 2, [3, 0]),
+        mass2: createMass([leftMidX + 4, 0], 4, [-2, 0]),
     }
-    function beforeState(massPointsArray){
+    const massInfoAfter = {
+        mass1: createMass([rightMidX - 2, 0], 2, [-2, 0]),
+        mass2: createMass([rightMidX + 2, 0], 4, [3, 0]),
+    }
+    function collisionState(massObj){
         return(
             <React.Fragment>
-                {massPointsArray.map((value, index) => (
-                    <React.Fragment key={index}>
-                        <Polygon
-                            points={value[0]}
-                        />
-                        {latex(
-                            value[1],
-                            `${value[2]}kg`
-                        )}
-                        <Vector
-                            tail={value[1]}
-                            tip={[value[1][0] + value[3], value[1][1]]}
-                        />
-                    </React.Fragment>
-                ))}
+                {Object.entries(massObj).map(([key, value]) => {
+                    const theta = Math.atan(value.velocity[1] / value.velocity[0]) + (value.velocity[0] < 0 ? Math.PI : 0);
+                    const xChange = Math.cos(theta) * value.rad;
+                    const yChange = Math.sin(theta) * value.rad;
+                    const vTail = [value.pos[0] + xChange, value.pos[1] + yChange];
+                    const vTip = [value.pos[0] + xChange + value.velocity[0], value.pos[1] + yChange + value.velocity[1]];
+                    const vValue = Math.sqrt(Math.pow(value.velocity[0], 2) + Math.pow(value.velocity[1], 2)).toFixed(1);
+                    return(
+                        <React.Fragment key={key}>
+                            <Circle
+                                center={value.pos}
+                                radius={value.rad}
+                            />
+                            {latex(
+                                value.pos,
+                                `${value.mass}kg`
+                            )}
+                            <Vector
+                                tail={vTail}
+                                tip={vTip}
+                            />
+                            {latex(
+                                [(vTail[0] + vTip[0]) / 2, (vTail[1] + vTip[1]) / 2 + 0.5],
+                                `${vValue} m/s`
+                            )}
+                        </React.Fragment>
+                    );
+                })}
             </React.Fragment>
         );
     }
-    const rand = Math.floor(Math.random() * 2);
+
     return (
         <div className="FBD-container">
             <Mafs pan={false} zoom={false} width={dimensions.width} height={dimensions.height} viewBox={{x: [-5, 5], y: [-5, 5]}}>
@@ -75,10 +100,8 @@ function LinearMElastic(){
                     [7.5, 4.67],
                     "after"
                 )}
-                {beforeState([
-                    [massInfo.mass1.points, massInfo.mass1.pos, massInfo.mass1.mass, massInfo.mass1.velocity],
-                    [massInfo.mass2.points, massInfo.mass2.pos, massInfo.mass2.mass, massInfo.mass2.velocity],
-                ])}
+                {collisionState(massInfoBefore)}
+                {collisionState(massInfoAfter)}
             </Mafs>
             E
         </div>

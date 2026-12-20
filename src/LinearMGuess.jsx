@@ -37,30 +37,39 @@ function LinearMGuess(){
     }
     function getQuestion(){
         setIsCorrect(null);
+        setElasticnessGuess(null);
         randomQuestionType();
         setQuestionNumber((prev) => (prev + 1));
     }
     function checkAnswer(answer){
+        console.log(kineticEnergyLoss);
         for(let i = 0; i < Object.keys(elasticness).length; i++){
             const key = Object.keys(elasticness)[i];
             if(elasticness[key]){
-                if(answer === key){
-                    console.log("ggez");
+                if(answer === key && kineticEnergyLoss === kineticEnergyLossGuess){
                     setIsCorrect(true);
                 }else{
-                    console.log("wrong");
                     setIsCorrect(false);
                 }
             }
         }
     }
+    const [elasticnessGuess, setElasticnessGuess] = useState(null);
+    const [kineticEnergyLoss, setKineticEnergyLoss] = useState(null);
+    const [kineticEnergyLossGuess, setKineticEnergyLossGuess] = useState(null);
     const [rand, setRand] = useState(0);
     const collisionTypes = ["horizontal", "pendulum", "friction", "bounce", "explosion"];
     const [collisionType, setCollisionType] = useState(collisionTypes[rand]);
     useEffect(() => {
         setRand(Math.floor(Math.random() * 5));
+        setKineticEnergyLoss(Math.floor(Math.random() * 100));
         setCollisionType(collisionTypes[rand]);
     }, [questionNumber]);
+    const handleInputChange = (e) => {
+        const {name, value, type} = e.target;
+        const finalValue = type === 'number' ? Number(value) : value;
+        setKineticEnergyLossGuess(finalValue);
+    }
     return(
         <div>
             {(elasticness.elastic) && (
@@ -73,16 +82,27 @@ function LinearMGuess(){
                 <LinearMCollision e={"perfectly inelastic"} type={collisionType}/>
             )}
             <div className="containerForm">
-                <button className="dashBtn" onClick={() => checkAnswer("elastic")}>elastic</button>
-                <button className="dashBtn" onClick={() => checkAnswer("inelastic")}>inelastic</button>
-                <button className="dashBtn" onClick={() => checkAnswer("perfectlyInelastic")}>perfectly inelastic</button>
+                <button className={elasticnessGuess != "elastic" ? "dashBtn" : "guessAnswerHighlight dashBtn"} onClick={() => setElasticnessGuess("elastic")}>elastic</button>
+                <button className={elasticnessGuess != "inelastic" ? "dashBtn" : "guessAnswerHighlight dashBtn"} onClick={() => setElasticnessGuess("inelastic")}>inelastic</button>
+                <button className={elasticnessGuess != "perfectlyInelastic" ? "dashBtn" : "guessAnswerHighlight dashBtn"} onClick={() => setElasticnessGuess("perfectlyInelastic")}>perfectly inelastic</button>
                 <button className="dashBtn questionBtn" onClick={() => getQuestion()}>give me a question!</button>
+                <form className="inputDiv" onSubmit={(e) => {e.preventDefault()}}>
+                    <label>kinetic energy loss {kineticEnergyLoss}, {kineticEnergyLossGuess}: </label>
+                    <input
+                        type="number"
+                        name="kineticEnergyLoss"
+                        value={kineticEnergyLossGuess}
+                        onChange={handleInputChange}
+                    />
+                    <button className=" dashBtn guessSubmitBtn" onClick={() => checkAnswer(elasticnessGuess)} type="submit">submit</button>
+                </form>
             </div>
             {(isCorrect) && (
                 <div>
                     CORRECT!
                 </div>
             )}
+            
         </div>
     );
 }

@@ -898,6 +898,7 @@ body{
   font-size: 2vh;
   font-weight: bold;
   bottom: -3vh;
+  left: 22vw;
   width: 20vw;
   background-color: var(--light-pink-purple);
   border: 0.6vh solid var(--softer-dark-purple);
@@ -906,6 +907,26 @@ body{
   cursor: pointer;
   background-color: var(--btn-hover-color);
   border: 0.6vh solid var(--softer-dark-purple);
+}
+.guessSubmitBtn{
+  position: absolute;
+  bottom: -3vh;
+  left: 43vw;
+  font-size: 2vh;
+  font-weight: bold;
+  cursor: pointer;
+  background-color: var(--light-pink-purple);
+  border: 0.6vh solid var(--softer-dark-purple);
+}
+.guessSubmitBtn:hover{
+  cursor: pointer;
+  background-color: var(--btn-hover-color);
+  border: 0.6vh solid var(--softer-dark-purple);
+}
+.guessAnswerHighlight{
+  transform: scale(105%);
+  background-color: var(--btn-hover-color);
+  border-color: var(--softer-softer-dark-purple-hover);
 }
 :root{
   --primary-color: rgb(255, 213, 255);

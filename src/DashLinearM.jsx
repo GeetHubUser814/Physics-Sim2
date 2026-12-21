@@ -1,6 +1,8 @@
 import React, {useEffect, useRef, useState} from 'react';
 import Mather from './Mather';
 import LM_MomentumD from './LM_MomentumD';
+import LM_CollisionD from './LM_CollisionD';
+import LM_Graphs from './LM_Graphs';
 
 function DashLinearM() {
     const [isOpen, setIsOpen] = useState(true);
@@ -34,7 +36,12 @@ function DashLinearM() {
             {open.momentumDiagram && (
                 <LM_MomentumD/>
             )}
-
+            {open.collisionDiagram && (
+                <LM_CollisionD/>
+            )}
+            {open.graphs && (
+                <LM_Graphs/>
+            )}
         </div>
     );
 }

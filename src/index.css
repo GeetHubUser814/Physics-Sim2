@@ -928,6 +928,17 @@ body{
   background-color: var(--btn-hover-color);
   border-color: var(--softer-softer-dark-purple-hover);
 }
+.guessCorrect{
+  position: fixed;
+  display: flex;
+  justify-self: center;
+  top: 20vh;
+  background-color: var(--primary-color);
+  border: 1vh solid var(--ssdp2);
+  border-radius: 20vh;
+  padding: 0vh 3vw;
+  font-size: 3vh;
+}
 :root{
   --primary-color: rgb(255, 213, 255);
   --border-color: rgb(243, 183, 241);

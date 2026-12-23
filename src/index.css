@@ -128,10 +128,10 @@ body{
   justify-content: center;
   justify-self: center;
   position: absolute;
-  top: 61vh;
+  top: 60vh;
   left: 9vw;
   width: 74vw;
-  height: 34vh;
+  height: 35vh;
   background-color: var(--primary-color);
   color: var(--text-color);
   font-family: monospace;
@@ -360,10 +360,10 @@ body{
 }
 .graphModContainer{
   position: fixed;
-  top: 72vh;
+  top: 70vh;
   width: 74vw;
   left: 9.5%;
-  height: 20vh;
+  height: 26vh;
   display: flex;
   justify-content: space-evenly;
   align-items: center;
@@ -371,16 +371,20 @@ body{
 }
 .graphMod{
   border: var(--button-border-size) solid;
-  font-size: 2vh;
+  font-size: 1.8vh;
+  font-weight: bold;
   height: max-content;
-  padding: 1vh;
+  padding: 1vh 1vw;
   font-family: monospace;
   border: var(--button-border-size) solid;
   border-radius: var(--btn-border-radius);
   background-color: var(--primary-color);
   border-color: var(--border-color);
   color: var(--text-color);
-
+}
+.graphMod label{
+  position: relative;
+  display: flex;
 }
 .graphMod input {
   -webkit-appearance: none;
@@ -886,7 +890,7 @@ body{
   width: 74.5vw;
   height: 24vh;
 }
-.graphModCongtainerV2{
+.graphModContainerV2{
   position: relative;
 }
 .WEPGraphInfoContainer{

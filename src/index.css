@@ -336,7 +336,7 @@ body{
 .simResultHideBtn{
   width: 10vw;
   position: fixed;
-  top: 50vh;
+  top: 48vh;
   display: flex;
   align-self: center;
   justify-content: center;
@@ -381,6 +381,10 @@ body{
   background-color: var(--primary-color);
   border-color: var(--border-color);
   color: var(--text-color);
+}
+.graphModPacked{
+  padding: 0.2vh 1vw;
+  border-radius: 2vh;
 }
 .graphMod label{
   position: relative;

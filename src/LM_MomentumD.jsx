@@ -25,60 +25,40 @@ function LM_MomentumD(){
     function repeatGraphDash(inputObj) {
         return (
             <div className="graphModContainer">
-                {Object.entries(inputObj).map(([key, obj]) => (
-                    ((obj.type === "form") ? (
-                        <form className="graphMod" key={key}>
-                            <label>
-                                {obj.name}: {obj.value}
-                            </label>
-                            <input
-                                type="range"
-                                name={key}
-                                min={obj.min}
-                                max={obj.max}
-                                onChange={handleInputChange}
-                                value={obj.value}
-                                step={obj.step}
-                            />
-                        </form>
-                    ) : (obj.type === "value") ? (
-                        <div className="FBD-info-sub FBD-info-normal" key={key}>{obj.name}: {obj.value.toFixed(1)}</div>
-                    ) : null)
+                {Object.entries(inputObj).map(([key1, o1]) => (
+                    Object.entries(o1).map(([key2, o2]) => (
+                        ((key1 === "form") ? (
+                            <form className="graphMod" key={key2}>
+                                <label>
+                                    {o2.name}: {o2.value}<span style={{fontSize: '1.7vh'}}>{o2.unit}</span>
+                                </label>
+                                <input
+                                    type="range"
+                                    name={key2}
+                                    min={o2.min}
+                                    max={o2.max}
+                                    onChange={handleInputChange}
+                                    value={o2.value}
+                                    step={o2.step}
+                                />
+                            </form>
+                        ) : (key1 === "display") ? (
+                            <div className="FBD-info-sub FBD-info-normal" key={key2}>{o2.name}: {o2.value.toFixed(1)}<span style={{fontSize: '1.5vh'}}>{o2.unit}</span></div>
+                        ) : null)
+                    ))
                 ))}
             </div>
         );
     }
     const handleInputChange = (e) => {
         const {name, value} = e.target;
-        setFormInfo((prev) => {
-            const updated = {
-                ...prev,
-                [name]: {
-                    ...prev[name],
-                    value: Number(value),
-                }
+        setFormInfo((prev) => ({
+            ...prev,
+            [name]: {
+                ...prev[name],
+                value: value,
             }
-            console.log(Math.cos(updated.forceAngle * Math.PI / 180))
-            return{
-                ...updated,
-                impulse: {
-                    ...updated.impulse,
-                    value: updated.force.value * updated.time.value,
-                },
-                speed: {
-                    ...updated.speed,
-                    value: updated.force.value * updated.time.value / updated.mass.value,
-                },
-                vX: {
-                    ...updated.vX,
-                    value: updated.force.value * updated.time.value / updated.mass.value * Math.cos(updated.forceAngle.value * Math.PI / 180),
-                },
-                vY: {
-                    ...updated.vY,
-                    value: updated.force.value * updated.time.value / updated.mass.value * Math.sin(updated.forceAngle.value * Math.PI / 180),
-                }
-            };
-        })
+        }))
     }
     const leftCenterX = -15;
     const rightCenterX = 15;
@@ -95,19 +75,26 @@ function LM_MomentumD(){
     const mass = diagraminfo.mass;
     const massFinal = diagraminfo.massFinal;
     const [formInfo, setFormInfo] = useState({
-        force: {type: "form", name: <span>force<Mather math="\left( N \right)"/></span>, value: 20, min: 1, max: 100, step: 1,},
-        forceAngle: {type: "form", name: <span>angle of the force from +x axis<Mather math="\left( deg \right)"/></span>, value: 45, min: 0, max: 360, step: 1,},
-        mass: {type: "form", name: <span>mass<Mather math="\left( kg \right)"/></span>, value: 5, min: 1, max: 20, step: 0.1,},
-        time: {type: "form", name: <span>time<Mather math="\left( s \right)"/></span>, value: 10, min: 1, max: 60, step: 1,},
-        impulse: {type: "value", name: <span>impulse<Mather math="\left( kg \frac{m}{s} \right)"/></span>, value: 10},
-        vX: {type: "value", name: <span>final horizontal component of velocity<Mather math="\left( m/s \right)"/></span>, value: 28.3,},
-        vY: {type: "value", name: <span>final vertical component of velocity<Mather math="\left( m/s \right)"/></span>, value: 28.3,},
-        speed: {type: "value", name: <span> final speed<Mather math="\left( m/s \right)"/></span>, value: 40,},
+        force: {name: <span>force</span>, value: 50,min: 1, max: 100, step: 1, unit: <Mather math="N"/>},
+        forceAngle: {name: <span>angle of the force from +x axis</span>, value: 45, min: 0, max: 360, step: 1, unit: <Mather math="^\circ"/>},
+        mass: {name: <span>mass</span>, value: 5, min: 1, max: 20, step: 0.1, unit: <Mather math="kg"/>},
+        time: {name: <span>time</span>, value: 10, min: 1, max: 60, step: 1, unit: <Mather math="s"/>},
     });
-    const force = Number(formInfo.force.value) / 10;
     const forceAngleRads = formInfo.forceAngle.value * Math.PI / 180;
     const cos = Math.cos(forceAngleRads);
     const sin = Math.sin(forceAngleRads);
+    const displayInfo = {
+        impulse: {name: <span>impulse</span>, value: formInfo.force.value * formInfo.time.value, unit: <Mather math="kg \frac{m}{s}"/>},
+        vX: {name: <span>final horizontal component of velocity</span>, value: formInfo.force.value * formInfo.time.value / formInfo.mass.value * cos, unit: <Mather math="m/s"/>},
+        vY: {name: <span>final vertical component of velocity</span>, value: formInfo.force.value * formInfo.time.value / formInfo.mass.value * sin, unit: <Mather math="m/s"/>},
+        speed: {name: <span> final speed</span>, value: formInfo.force.value * formInfo.time.value / formInfo.mass.value, unit: <Mather math="m/s"/>},
+        acceleration: {name: <span>acceleration</span>, value: formInfo.force.value / formInfo.mass.value, unit: <Mather math="m/s^2"/>}
+    }
+    const dashInfo = {
+        form: formInfo,
+        display: displayInfo,
+    }
+    const force = Number(formInfo.force.value) / 10;
     const forceVec = {
         tail: [leftCenterX, 0],
         tip: [leftCenterX + force * cos, force * sin],
@@ -124,6 +111,7 @@ function LM_MomentumD(){
                         point1={[0, -9]}
                         point2={[0, 100]}
                         style="dashed"
+                        color="gray"
                     />
                     {latex([-32, 11], "before")}
                     {latex([4, 11], "after")}
@@ -217,7 +205,7 @@ function LM_MomentumD(){
                     )}
                     {latex(
                         [massFinal.center[0] + (massFinal.rad + force + 1) * cos, massFinal.center[1] + (massFinal.rad + force + 1) * sin],
-                        `v=${formInfo.speed.value}m/s`
+                        `v=${displayInfo.speed.value.toFixed(1)}m/s`
                     )}
                     {/* after */}
 
@@ -225,7 +213,7 @@ function LM_MomentumD(){
             </div>
             <div className="FBD-info">
                 <div className="FBD-info-given">given: object starts at rest</div>
-                {repeatGraphDash(formInfo)}
+                {repeatGraphDash(dashInfo)}
             </div>
         </div>
     );

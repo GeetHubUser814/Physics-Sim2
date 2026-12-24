@@ -265,7 +265,7 @@ function ProjectileMotionGraph() {
     <div>
         {repeatGraphMod([
             ["initial velocity(m/s)", "velI", 0, 50, vI],
-            ["elevation(m)", "elevation", 0, 15, h],
+            ["elevation(m)", "elevation", 0, 50, h],
             ["acceleration due to gravity(m/s²)", "gravConst", 1, 20, g],
             ["angle of launch(deg)", "angleI", 0, 90, angle]
         ])}

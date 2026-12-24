@@ -30,7 +30,7 @@ function LM_MomentumD(){
                         ((key1 === "form") ? (
                             <form className="graphMod" key={key2}>
                                 <label>
-                                    {o2.name}: {o2.value}<span style={{fontSize: '1.7vh'}}>{o2.unit}</span>
+                                    {o2.name}: {o2.value}<span style={{fontSize: '1.55vh'}}>{o2.unit}</span>
                                 </label>
                                 <input
                                     type="range"
@@ -43,7 +43,7 @@ function LM_MomentumD(){
                                 />
                             </form>
                         ) : (key1 === "display") ? (
-                            <div className="FBD-info-sub FBD-info-normal" key={key2}>{o2.name}: {o2.value.toFixed(1)}<span style={{fontSize: '1.5vh'}}>{o2.unit}</span></div>
+                            <div className="FBD-info-sub FBD-info-normal" key={key2}>{o2.name}: {o2.value.toFixed(1)}<span style={{fontSize: '1.8vh'}}>{o2.unit}</span></div>
                         ) : null)
                     ))
                 ))}
@@ -75,20 +75,20 @@ function LM_MomentumD(){
     const mass = diagraminfo.mass;
     const massFinal = diagraminfo.massFinal;
     const [formInfo, setFormInfo] = useState({
-        force: {name: <span>force</span>, value: 50,min: 1, max: 100, step: 1, unit: <Mather math="N"/>},
+        force: {name: <span>force</span>, value: 50,min: 1, max: 100, step: 1, unit: <Mather math="\text{ N}"/>},
         forceAngle: {name: <span>angle of the force from +x axis</span>, value: 45, min: 0, max: 360, step: 1, unit: <Mather math="^\circ"/>},
-        mass: {name: <span>mass</span>, value: 5, min: 1, max: 20, step: 0.1, unit: <Mather math="kg"/>},
-        time: {name: <span>time</span>, value: 10, min: 1, max: 60, step: 1, unit: <Mather math="s"/>},
+        mass: {name: <span>mass</span>, value: 5, min: 1, max: 20, step: 0.1, unit: <Mather math="\text{ kg}"/>},
+        time: {name: <span>time</span>, value: 10, min: 1, max: 60, step: 1, unit: <Mather math="\text{ s}"/>},
     });
     const forceAngleRads = formInfo.forceAngle.value * Math.PI / 180;
     const cos = Math.cos(forceAngleRads);
     const sin = Math.sin(forceAngleRads);
     const displayInfo = {
-        impulse: {name: <span>impulse</span>, value: formInfo.force.value * formInfo.time.value, unit: <Mather math="kg \frac{m}{s}"/>},
-        vX: {name: <span>final horizontal component of velocity</span>, value: formInfo.force.value * formInfo.time.value / formInfo.mass.value * cos, unit: <Mather math="m/s"/>},
-        vY: {name: <span>final vertical component of velocity</span>, value: formInfo.force.value * formInfo.time.value / formInfo.mass.value * sin, unit: <Mather math="m/s"/>},
-        speed: {name: <span> final speed</span>, value: formInfo.force.value * formInfo.time.value / formInfo.mass.value, unit: <Mather math="m/s"/>},
-        acceleration: {name: <span>acceleration</span>, value: formInfo.force.value / formInfo.mass.value, unit: <Mather math="m/s^2"/>}
+        impulse: {name: <span>impulse</span>, value: formInfo.force.value * formInfo.time.value, unit: <Mather math="\text{ kg·m/s}"/>},
+        vX: {name: <span>final horizontal component of velocity</span>, value: formInfo.force.value * formInfo.time.value / formInfo.mass.value * cos, unit: <Mather math="\text{ m/s}"/>},
+        vY: {name: <span>final vertical component of velocity</span>, value: formInfo.force.value * formInfo.time.value / formInfo.mass.value * sin, unit: <Mather math="\text{ m/s}"/>},
+        speed: {name: <span> final speed</span>, value: formInfo.force.value * formInfo.time.value / formInfo.mass.value, unit: <Mather math="\text{ m/s}"/>},
+        acceleration: {name: <span>acceleration</span>, value: formInfo.force.value / formInfo.mass.value, unit: <Mather math="\text{ m/s}^2"/>}
     }
     const dashInfo = {
         form: formInfo,
@@ -113,8 +113,8 @@ function LM_MomentumD(){
                         style="dashed"
                         color="gray"
                     />
-                    {latex([-32, 11], "before")}
-                    {latex([4, 11], "after")}
+                    <Text x={-31} y={11} size={25}>Before...</Text>
+                    <Text x={4} y={11} size={25}>After...</Text>
                     {latex(
                         [-2, -11],
                         `t=${formInfo.time.value}s`

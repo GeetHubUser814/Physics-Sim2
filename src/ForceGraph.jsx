@@ -4,20 +4,23 @@ import Mather from './Mather';
 
 function ForceGraph() {
     const [projGraph, setProjGraph] = useState({
-        velI: 10,
+        velI: 200,
         elevation: 5,
         gravConst: 10,
-        angleI: 90
+        angleI: 90,
+        mass: 20,
     });
+    const mass = projGraph.mass;
     const g = projGraph.gravConst;
     const vI = projGraph.velI;
     const h = projGraph.elevation;
     const angle = projGraph.angleI;
     const vIY = (vI * (Math.sin((angle) * (Math.PI / 180))));
     const vIX = (vI * (Math.cos((angle) * (Math.PI / 180))));
-    const mafFunc = (x) => vI * x;
+    const mafFunc = (x) => -vI * x;
     const PE = (x) => 0.5 * vI * Math.pow(x, 2);
     const KE = (x) => PE(h) - PE(x);
+    const faGraph = (x) => mass * x;
 
     const maxRange = ((-vIY - Math.sqrt(vIY ** 2 + 2 * g * h)) / -g);
     const coord = useMovablePoint([0, h], {
@@ -87,10 +90,9 @@ function ForceGraph() {
             }
         });
     }
-    const springForceDot = simpleCoordV2([0, 0], (x) => Math.max(Math.min(x, h), -h), (y) => Math.max(Math.min(y, mafFunc(h)), mafFunc(-h)));
-    useEffect(() => {
-        springForceDot.setPoint([Math.max(Math.min(springForceDot.x, h), -h), (mafFunc(h) + mafFunc(-h)) / 2]);
-    }, [vI, h]);
+    const springForceDot = simpleCoordV2([0, 0], (x) => Math.max(Math.min(x, h), -h), (y) => Math.max(Math.min(y, mafFunc(-h)), mafFunc(h)));
+
+    const springWork = (-0.5 * vI * springForceDot.x ** 2).toFixed(2);
     function repeatGraphMod(inputArray) {
         return (
             <div className="graphModCongtainerV2">
@@ -124,11 +126,10 @@ function ForceGraph() {
         });
     }, [])
 
-    function repeatGraph(inputArray, viewX, viewY, xLabel, yLabel, xLines, yLines, extraArray) {
+    function repeatGraph(inputArray, viewX, viewY, xLabel, yLabel, xLines, yLines, extraArray, infoArray) {
 
         return (
             <div>
-
                 <div className="graphTitle">
                     <p>{yLabel} vs. {xLabel} graph</p>
                 </div>
@@ -182,12 +183,20 @@ function ForceGraph() {
                             color="gray"
                         />
                     )}
-                    {springForceDot.element}
+                    {(xLabel === "displacement") && (
+                        springForceDot.element
+                    )}
                 </Mafs>
                 <div className="graphLabels">
                     <div>x-axis: {xLabel}</div>
                     <div>y-axis: {yLabel}</div>
                 </div>
+                    <div className="graphInfo">
+                            <div>Area Under the Graph-{infoArray[0]}: </div>
+                            <div className="graphInfoValue">{infoArray[1]}</div>
+                            <div>Slope of the Graph-{infoArray[2]}: </div>
+                            <div className="graphInfoValue">{infoArray[3]}</div>
+                    </div>
             </div>
         );
     }
@@ -212,7 +221,8 @@ function ForceGraph() {
                         "spring force",
                         1,
                         200,
-                        [true, springForceDot]
+                        [true, springForceDot],
+                        [<span>work done by the spring<Mather math="\left( W \right)"/></span>, springWork, <span>spring constant<Mather math="\left( k \right)"/></span>, vI]
                     )}
 
                     <div className="FBD-info WEPGraphInfoContainer">
@@ -234,20 +244,25 @@ function ForceGraph() {
             {(graphShow.velGraph) && (
                 <>
                     {repeatGraph(
-                        [mafFunc,
+                        [faGraph,
                             [-10000, 10000],
                             coord],
-                        [-100, 100],
+                        [-10, 10],
                         [-100, 100],
                         "acceleration",
                         "net force",
-                        5,
-                        10,
-                        [false]
+                        1,
+                        25,
+                        [false, []],
+                        ["no meaning", "blah blah", <span>mass<Mather math="\left( m \right)"/></span>, mass]
                     )}
-                    {repeatGraphMod([
-                        ["mass", "velI", 1, 50, vI],
-                    ])}
+                    <div className="FBD-info WEPGraphInfoContainer">
+                        <span className="repeatGraphModContainer">
+                            {repeatGraphMod([
+                                ["mass", "mass", 1, 100, mass],
+                            ])}
+                        </span>
+                    </div>
                 </>
             )}
         </div>

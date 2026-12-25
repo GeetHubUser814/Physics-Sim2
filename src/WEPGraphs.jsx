@@ -47,7 +47,8 @@ function WEPGraphs() {
             {(graphShow.powerTime) && (
                 <div className="forceFBDContainer">
                     <WEPG_PT dimensions={[dimensions.width, dimensions.height]}/>
-                </div>            )}
+                </div>            
+            )}
         </div>
     );
 }

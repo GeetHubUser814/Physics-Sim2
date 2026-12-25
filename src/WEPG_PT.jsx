@@ -54,6 +54,9 @@ function WEPG_PT({ dimensions }){
     function manyPtsGraph() {
         return (
             <div>
+                <div className="graphTitle">
+                    <p>power vs. time graph</p>
+                </div>
                 <Mafs width={dimensions[0]} height={dimensions[1]} viewBox={{ x: [-10, 10], y: [-10, 10] }} zoom={true}>
                     <Coordinates.Cartesian
                         xAxis={{

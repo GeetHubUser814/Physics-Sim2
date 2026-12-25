@@ -128,10 +128,10 @@ body{
   justify-content: center;
   justify-self: center;
   position: absolute;
-  top: 60vh;
+  top: 57vh;
   left: 9vw;
   width: 74vw;
-  height: 35vh;
+  height: 38vh;
   background-color: var(--primary-color);
   color: var(--text-color);
   font-family: monospace;
@@ -236,7 +236,7 @@ body{
 }
 .containerForm{
   position: absolute;
-  top: 6vh;
+  top: 10vh;
   height: 25vh;
   width: 74vw;
   display: flex;
@@ -278,7 +278,7 @@ body{
   padding: 1vh;
   color: var(--text-color);
   position: absolute;
-  top: 21vh;
+  top: 22vh;
   left: 25.5vw;
   transition: all, 0.1s ease-in-out;
 }
@@ -343,7 +343,7 @@ body{
 }
 .graphBtns{
   position: relative;
-  top: 5vh;
+  top: 10vh;
   width: 74.5vw;
   left: 5vh;
   display: flex;
@@ -351,7 +351,7 @@ body{
 }
 .graphContainer{
   position: absolute;
-  top: -59vh;
+  top: -56vh;
   left: 8vw;
   font-size: 1.5vh;
   border: 1.25vh solid;
@@ -360,10 +360,10 @@ body{
 }
 .graphModContainer{
   position: fixed;
-  top: 70vh;
+  top: 67vh;
   width: 74vw;
   left: 9.5%;
-  height: 26vh;
+  height: 28vh;
   display: flex;
   justify-content: space-evenly;
   align-items: center;
@@ -450,7 +450,7 @@ body{
 .graphLabels div{
   position: relative;
   width: max-content;
-  top: 0vh;
+  top: -1vh;
   font-size: 2.2vh;
   font-weight: bold;
   background-color: var(--light-pink-purple);
@@ -478,7 +478,7 @@ body{
 }
 .FBD-container{
   position: absolute;
-  top: -60vh;
+  top: -56vh;
   left: 2.5vh;
   font-size: 1.5vh;
   border: 1.25vh solid;
@@ -486,13 +486,12 @@ body{
   border-color: var(--border-color);
   width: max-content;
 }
-
 .FBD-info{
   position: fixed;
-  top: 72vh;
+  top: 67vh;
   left: 10.5vw;
   width: 72vw;
-  height: 22vh;
+  height: 28vh;
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
@@ -500,7 +499,7 @@ body{
 }
 .FBD-info-spring{
   position: fixed;
-  top: 73vh;
+  top: 67vh;
   left: 10vw;
   width: 72.5vw;
 }
@@ -526,7 +525,7 @@ body{
 }
 .FBD-info-given{
   position: absolute;
-  top: -9vh;
+  top: -7vh;
   right: 0vw;
   background-color: var(--light-pink-purple);
   border: var(--button-border-size) solid;
@@ -835,7 +834,7 @@ body{
 }
 .randomizeBtn{
   position: absolute;
-  top: 20vh;
+  top: 21vh;
   right: 0vw;
   font-size: 2vh;
 }
@@ -847,7 +846,7 @@ body{
 }
 .diagramResetBtn{
   position: absolute;
-  top: 47vh;
+  top: 45.5vh;
   display: flex;
   justify-self: center;
 }
@@ -861,7 +860,7 @@ body{
 }
 .graphInfo{
   position: fixed;
-  right: 2.5vw;
+  right: 3vw;
   top: 12vh;
   width: 12vw;
   height: max-content;
@@ -916,21 +915,6 @@ body{
   background-color: var(--btn-hover-color);
   border: 0.6vh solid var(--softer-dark-purple);
 }
-.guessSubmitBtn{
-  position: absolute;
-  bottom: -3vh;
-  left: 43vw;
-  font-size: 2vh;
-  font-weight: bold;
-  cursor: pointer;
-  background-color: var(--light-pink-purple);
-  border: 0.6vh solid var(--softer-dark-purple);
-}
-.guessSubmitBtn:hover{
-  cursor: pointer;
-  background-color: var(--btn-hover-color);
-  border: 0.6vh solid var(--softer-dark-purple);
-}
 .guessAnswerHighlight{
   transform: scale(105%);
   background-color: var(--btn-hover-color);
@@ -947,6 +931,7 @@ body{
   padding: 0vh 3vw;
   font-size: 3vh;
 }
+
 :root{
   --primary-color: rgb(255, 213, 255);
   --border-color: rgb(243, 183, 241);

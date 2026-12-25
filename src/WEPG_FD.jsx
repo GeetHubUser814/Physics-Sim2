@@ -53,6 +53,9 @@ function WEPG_FD({ dimensions }) {
     function manyPtsGraph() {
         return (
             <div>
+                <div className="graphTitle">
+                    <p>force vs. displacement graph</p>
+                </div>
                 <Mafs width={dimensions[0]} height={dimensions[1]} viewBox={{ x: [-10, 10], y: [-10, 10] }} zoom={true}>
                     <Coordinates.Cartesian
                         xAxis={{

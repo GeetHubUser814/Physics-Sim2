@@ -92,6 +92,10 @@ function WEPG_PT({ dimensions }){
                     <div>x-axis: time</div>
                     <div>y-axis: power</div>
                 </div>
+                <div className="graphInfo">
+                    <div>Area Under the Graph-<span>work done<Mather math="W"/></span>: </div>
+                    <div className="graphInfoValue">{areaUnder.toFixed(2)}</div>
+                </div>
             </div>
         );
     }
@@ -99,8 +103,7 @@ function WEPG_PT({ dimensions }){
         <div>
             {manyPtsGraph()}
             <div className="FBD-info">
-                <p className="FBD-info-sub">work done by force / change in kinetic energy (<Mather math="W / \Delta K"/>): {areaUnder.toFixed(3)}</p>
-                <p className="FBD-info-sub">average power (<Mather math="P_{avg}"/>): {(areaUnder / totalTime).toFixed(3)}</p>
+                <p className="FBD-info-sub">average power (<Mather math="P_{avg}"/>): {(areaUnder / totalTime).toFixed(2)}</p>
             </div>
         </div>
     );

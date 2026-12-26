@@ -59,9 +59,16 @@ function LM_Graphs() {
         simplePt(40, [4.99, 4.99]),
     ];
     const areaUnder = areaUnderPoints(ptArray);
-    function manyPtsGraph() {
+    const ftGraphInfo = {
+        area: <span>impulse<Mather math="\left( J \right)"/></span>,
+        areaValue: areaUnderPoints(ptArray).toFixed(2),
+    };
+    function manyPtsGraph(ptArray, xAxis, yAxis, infoArray) {
         return (
             <div className="graphContainer">
+                <div className="graphTitle">
+                    <p>{yAxis} vs. {xAxis} graph</p>
+                </div>
                 <Mafs width={dimensions.width} height={dimensions.height} viewBox={{ x: [-10, 10], y: [-10, 10] }} zoom={true}>
                     <Coordinates.Cartesian
                         xAxis={{
@@ -94,18 +101,19 @@ function LM_Graphs() {
                     ))}
                 </Mafs>
                 <div className="graphLabels">
-                    <div>x-axis: displacement</div>
-                    <div>y-axis: force</div>
+                    <div>x-axis: {xAxis}</div>
+                    <div>y-axis: {yAxis}</div>
+                </div>
+                <div className="graphInfo">
+                    <div>Area Under the Graph-{infoArray.area}: </div>
+                    <div className="graphInfoValue">{infoArray.areaValue}</div>
                 </div>
             </div>
         );
     }
     return (
         <div>
-            {manyPtsGraph()}
-            <div className="FBD-info">
-                <p className="FBD-info-sub">work done by force / change in kinetic energy (<Mather math="W / \Delta K"/>): {areaUnder.toFixed(3)}</p>
-            </div>
+            {manyPtsGraph(ptArray, "time", "force", ftGraphInfo)}
         </div>
     );
 }

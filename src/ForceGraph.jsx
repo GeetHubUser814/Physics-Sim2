@@ -191,12 +191,12 @@ function ForceGraph() {
                     <div>x-axis: {xLabel}</div>
                     <div>y-axis: {yLabel}</div>
                 </div>
-                    <div className="graphInfo">
-                            <div>Area Under the Graph-{infoArray[0]}: </div>
-                            <div className="graphInfoValue">{infoArray[1]}</div>
-                            <div>Slope of the Graph-{infoArray[2]}: </div>
-                            <div className="graphInfoValue">{infoArray[3]}</div>
-                    </div>
+                <div className="graphInfo">
+                    <div>Area Under the Graph-{infoArray[0]}: </div>
+                    <div className="graphInfoValue">{infoArray[1]}</div>
+                    <div>Slope of the Graph-{infoArray[2]}: </div>
+                    <div className="graphInfoValue">{infoArray[3]}</div>
+                </div>
             </div>
         );
     }
